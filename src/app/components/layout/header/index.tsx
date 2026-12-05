@@ -1,188 +1,105 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import Link from "next/link";
+import { useTheme } from "next-themes";
+import { ArrowUpRight, FileText, Moon, Sun } from "lucide-react";
+import { useEffect, useState } from "react";
+import { SITE_PROFILE } from "@/data/portfolio";
 
-const Header = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [headerHeight, setHeaderHeight] = useState(0);
-  const [activeSection, setActiveSection] = useState("");
+const NAV_LINKS = [
+  { href: "/#work", label: "Work" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#contact", label: "Contact" },
+];
 
-  const menuItems = [
-    { id: "about", label: "About Me" },
-    { id: "experience", label: "Experience" },
-    { id: "education", label: "Education & Skills" },
-    { id: "works", label: "Works" },
-    { id: "contact", label: "Contact" },
-  ];
+export default function Header() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
-  // Get header height
   useEffect(() => {
-    const headerEl = document.getElementById("header");
-    if (headerEl) setHeaderHeight(headerEl.offsetHeight);
-
-    const handleResize = () => {
-      if (headerEl) setHeaderHeight(headerEl.offsetHeight);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    setMounted(true);
   }, []);
 
-  // Scroll to section with offset
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const yOffset = -headerHeight;
-      const y =
-        element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
-      window.history.pushState(null, "", window.location.pathname); // remove #id
-    }
-  };
-
-  // Scroll to top (logo)
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    window.history.pushState(null, "", window.location.pathname);
-  };
-
-  // Active section detection
-  useEffect(() => {
-    const handleScroll = () => {
-      let current = "";
-      menuItems.forEach((item) => {
-        const section = document.getElementById(item.id);
-        if (section) {
-          const sectionTop = section.offsetTop - headerHeight - 100;
-          const sectionBottom = sectionTop + section.offsetHeight;
-          if (window.scrollY >= sectionTop && window.scrollY < sectionBottom) {
-            current = item.id;
-          }
-        }
-      });
-      setActiveSection(current);
-    };
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [headerHeight]);
+  const isDark = mounted && resolvedTheme === "dark";
 
   return (
-    <header
-      id="header"
-      className="fixed top-0 left-0 w-full z-50 shadow-header bg-white/70 backdrop-blur-[12px]"
-      role="banner"
-    >
-      <div className="py-5 relative">
-        <div className="container mx-auto flex justify-between items-center">
-          {/* Logo */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
-            <span
-              onClick={scrollToTop}
-              className="logo cursor-pointer text-2xl lg:text-3xl font-semibold text-white-color"
-            >
-              Hasmat Patel
-            </span>
-
-            <div className="hero-subtitle-gradient hover:hero-subtitle-hover relative inline-flex items-center gap-2 rounded-full px-4.5 py-2 text-sm font-medium text-white max-md:hidden">
-              <div className="relative">
-                <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
-                <div className="absolute inset-0 w-2 h-2 bg-white/60 rounded-full animate-ping"></div>
-              </div>
-              <span>Available for exciting opportunities</span>
-            </div>
-          </div>
-
-          {/* Desktop navigation */}
-          <nav className="hidden xl:block relative" aria-label="Primary">
-            <ul className="flex items-center gap-x-6 xl:gap-x-10">
-              {menuItems.map((item) => (
-                <li key={item.id}>
-                  <button
-                    onClick={() => scrollToSection(item.id)}
-                    className={`text-base cursor-pointer font-medium capitalize py-2 relative z-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white 
-                      after:absolute after:left-0 after:bottom-0 after:h-0.5 after:transition-all after:duration-500
-                      ${
-                        activeSection === item.id
-                          ? "text-blue-500 after:w-full after:bg-gradient-primary"
-                          : "text-secondary-color dark:text-white-color after:w-0 hover:after:w-full after:bg-gradient-primary"
-                      }`}
-                    aria-current={activeSection === item.id ? "page" : undefined}
-                  >
-                    {item.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Mobile menu button */}
-          <div className="xl:hidden">
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="flex flex-col gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white"
-              aria-expanded={isMobileMenuOpen}
-              aria-controls="mobile-menu"
-              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-            >
-              <span className="w-6 h-0.5 bg-black"></span>
-              <span className="w-6 h-0.5 bg-black"></span>
-              <span className="w-6 h-0.5 bg-black"></span>
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Drawer */}
-        <div
-          className={`fixed top-0 left-0 h-[100dvh] w-full max-w-full bg-black text-white z-50 transform transition-transform duration-300 ease-in-out ${
-            isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-          }`}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Navigation menu"
+    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md print:hidden">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8">
+        <Link
+          href="/"
+          className="group inline-flex items-center gap-3 text-base font-semibold tracking-tight text-[var(--ink)]"
         >
-          <div className="flex items-center justify-between p-5 border-b border-white/10">
-            <span onClick={scrollToTop} className="text-xl font-semibold tracking-wide cursor-pointer">
-              Hasmat Patel
+          <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] font-mono text-[11px] font-bold tracking-wider text-[var(--ink)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 group-hover:border-[var(--ink)]">
+            HP
+            <span
+              className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[var(--accent)] ring-2 ring-[var(--bg)]"
+              aria-hidden="true"
+            />
+          </span>
+          <span className="flex flex-col leading-none">
+            <span className="text-[15px] font-semibold tracking-[-0.02em]">
+              {SITE_PROFILE.name}
             </span>
-            <button
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="p-2 -m-2 text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-              aria-label="Close menu"
-            >
-              <span className="block text-3xl leading-none">&times;</span>
-            </button>
-          </div>
-          <nav className="flex flex-col gap-y-6 p-4 mt-0 min-h-[calc(100dvh-71px)] items-center justify-center">
-            {menuItems.map((item) => (
-              <button
-                key={item.id}
-                className={`text-2xl font-normal leading-tight text-center py-1 block transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
-                  activeSection === item.id
-                    ? "text-blue-400"
-                    : "text-white hover:text-blue-400"
-                }`}
-                aria-current={activeSection === item.id ? "page" : undefined}
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  scrollToSection(item.id);
-                }}
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
-        </div>
+            <span className="mt-0.5 hidden font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)] sm:block">
+              UI &amp; Frontend
+            </span>
+          </span>
+        </Link>
 
-{/* Overlay */}
-{isMobileMenuOpen && (
-  <div
-    className="fixed inset-0 bg-black bg-opacity-40 z-40"
-    onClick={() => setIsMobileMenuOpen(false)}
-  />
-)}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden items-center gap-7 text-sm font-medium text-[var(--muted)] md:flex"
+        >
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="group relative py-1 transition-colors duration-200 hover:text-[var(--ink)]"
+            >
+              <span>{item.label}</span>
+              <span
+                className="absolute bottom-0 left-0 h-px w-0 bg-[var(--accent)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-full"
+                aria-hidden="true"
+              />
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2.5">
+          <Link
+            href={SITE_PROFILE.resumePdf}
+            className="ink-btn h-9 rounded-full border border-[var(--border)] bg-[var(--surface-card)] px-4 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)] sm:text-[13px]"
+          >
+            <span className="ink-btn-roll">
+              <span className="ink-btn-primary">
+                <FileText className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                <span>Resume PDF</span>
+                <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
+              </span>
+              <span className="ink-btn-clone" aria-hidden="true">
+                <FileText className="h-3.5 w-3.5 text-[var(--accent)]" />
+                <span>Resume PDF</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </span>
+            </span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setTheme(isDark ? "light" : "dark")}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-card)] text-[var(--ink)] transition-[border-color,background-color,transform] duration-200 hover:border-[var(--ink)] hover:bg-[var(--surface)] active:scale-[0.95]"
+          >
+            {isDark ? (
+              <Sun className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Moon className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
     </header>
   );
-};
-
-export default Header;
+}
