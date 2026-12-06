@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const Contact = () => {
   const socialLinks = [
-    { name: "👉 Connect on LinkedIn", url: "#" },
+    { name: "👉 Connect on LinkedIn", url: "https://www.linkedin.com/in/hasmat-patel/" },
   ];
 
   return (
@@ -17,7 +17,7 @@ const Contact = () => {
           <h2 className="text-white text-3xl md:text-6xl xl:text-8xl font-bold uppercase mb-6 leading-[1.1] tracking-tight">
             READY TO CREATE <br /> SOMETHING AMAZING?
           </h2>
-          <p className="text-base lg:text-2xl font-normal mb-12 max-xl:max-w-[600px] max-xl:mx-auto">
+          <p className="text-base lg:text-2xl font-normal text-white/80 mb-12 max-xl:max-w-[600px] max-xl:mx-auto">
 Turning Figma visions into pixel-perfect React.js, Next.js, and WordPress websites that delight users.
 </p>
 

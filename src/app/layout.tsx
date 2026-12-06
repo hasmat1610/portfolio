@@ -10,8 +10,8 @@ const bricolageGrotesque = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Hasmat Patel | Senior UI Developer & UI/UX Specialist | 8.8+ Years Experience",
-  description: "Portfolio of Hasmat Patel, Senior UI Developer with 8.8+ years of experience. Showcases responsive, pixel-perfect, and accessible web interfaces, UI/UX design, component-based development, and performance-optimized projects.",
+  title: "Hasmat Patel | Senior Frontend Developer & UI Designer | 8.8+ Years Experience",
+  description: "I'm Hasmat Patel, a Senior Frontend Developer and UI Designer based in Ahmedabad, Gujarat, India. 8.8+ years of experience crafting responsive, pixel-perfect, and accessible web interfaces in React.js, Next.js, and WordPress.",
   keywords: [
     "Hasmat Patel",
     "UI Developer",

@@ -25,7 +25,7 @@ const REACT_ITEMS: CanvasItem[] = [
   { id: "zustand", index: "05", label: "zustand", logoName: "Zustand", bg: "#ffffff", scatter: { x: 260, y: 60, r: -12 } },
   { id: "tanstack", index: "06", label: "tanstack query", logoName: "TanStack Query", slug: "reactquery", bg: "#ffffff", scatter: { x: -250, y: 80, r: 12 } },
   { id: "framer", index: "07", label: "framer motion", logoName: "Framer Motion", icon: "/images/home/education-skill/framer-icon.svg", bg: "#0055ff", scatter: { x: -120, y: -60, r: -10 } },
-  { id: "gsap", index: "08", label: "gsap", logoName: "GSAP", bg: "#ffffff", scatter: { x: 15, y: 75, r: 9 } },
+  { id: "gsap", index: "08", label: "gsap", logoName: "GSAP", slug: "gsap", bg: "#ffffff", scatter: { x: 15, y: 75, r: 9 } },
   { id: "rhf", index: "09", label: "hook form", logoName: "React Hook Form", slug: "reacthookform", bg: "#ffffff", scatter: { x: 140, y: 55, r: -16 } },
   { id: "zod", index: "10", label: "zod", logoName: "Zod", slug: "zod", bg: "#ffffff", scatter: { x: -195, y: 15, r: 14 } },
   { id: "axios", index: "11", label: "axios", logoName: "Axios", slug: "axios", bg: "#ffffff", scatter: { x: 75, y: -15, r: -11 } },
@@ -166,7 +166,7 @@ const EducationSkills = () => {
       id="education"
       className="bg-white text-[#111111] border-t border-black/10 py-20 md:py-28"
     >
-      <div className="w-full px-5 md:px-8 max-w-6xl mx-auto">
+      <div className="w-full px-5 md:px-8 max-w-[1800px] mx-auto">
         {/* Centered Header */}
         <div className="flex flex-col items-center text-center mb-10 md:mb-12">
           <span className="inline-block -rotate-2 px-4 py-1.5 rounded-full border-2 border-[#111111] bg-white text-xs font-bold shadow-[2px_2px_0_#111111] mb-5">
@@ -177,10 +177,10 @@ const EducationSkills = () => {
             <span className="text-[#999999]">Mostly.</span>
           </h2>
           <p className="mt-3 max-w-xl text-xs sm:text-sm text-[#525252]">
-            Explore my <span className="font-semibold text-[#111111]">React.js</span>,{" "}
+            Browse my <span className="font-semibold text-[#111111]">React.js</span>,{" "}
             <span className="font-semibold text-[#111111]">WordPress</span> &amp;{" "}
-            <span className="font-semibold text-[#111111]">UI</span> ecosystems.
-            Toggle Auto layout to tidy up, or drag any tile to make a mess.
+            <span className="font-semibold text-[#111111]">UI</span> stack.
+            Click any tile or drag them around the Figma-style canvas to explore.
           </p>
         </div>
 

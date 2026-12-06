@@ -2,12 +2,44 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const UI_TABS = ["Header", "Hero", "Cards"] as const;
 const PR_STEPS = ["Design", "Code", "Ship", "Approved"] as const;
+
+const AI_STACK_CARDS = [
+  {
+    name: "Google Antigravity",
+    role: "Agentic IDE",
+    icon: "/images/ai/antigravity.svg",
+    detail:
+      "Agentic workspace for multi-file React/Next.js builds, refactoring, and live browser verification.",
+  },
+  {
+    name: "Claude (Claude Code)",
+    role: "Architecture",
+    icon: "/images/ai/claude.svg",
+    detail:
+      "Component architecture, TypeScript/UI logic, accessibility checks, and code review.",
+  },
+  {
+    name: "ChatGPT",
+    role: "Ideation",
+    icon: "/images/ai/openai.svg",
+    detail:
+      "Fast UX copy exploration, layout ideation, and quick problem-solving.",
+  },
+  {
+    name: "MCP (Model Context Protocol)",
+    role: "Live Context",
+    icon: null,
+    detail:
+      "Connecting agents directly to Figma specs, live browser state, and documentation so code matches design tokens instead of guesswork.",
+  },
+] as const;
 
 const AiCanvas = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -102,7 +134,7 @@ const AiCanvas = () => {
       id="ai-canvas"
       className="bg-white text-[#111111] border-t border-black/10 py-20 md:py-28"
     >
-      <div className="w-full px-5 md:px-8 max-w-6xl mx-auto">
+      <div className="w-full px-5 md:px-8 max-w-[1800px] mx-auto">
         {/* Top Editorial Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start mb-12 md:mb-16">
           <div className="lg:col-span-7">
@@ -113,13 +145,13 @@ const AiCanvas = () => {
           </div>
           <div className="lg:col-span-5">
             <p className="text-sm sm:text-[15px] text-[#525252] leading-relaxed">
-              I direct AI like any other engineering tool, and it takes my frontend
-              work further than I could go alone. Using{" "}
+              I treat AI like any other frontend tool. Using{" "}
               <span className="font-semibold text-[#111111]">
-                Claude Code, Antigravity IDE, ChatGPT, Lovable.dev &amp; Cursor
+                Google Antigravity, Claude, ChatGPT &amp; MCP
               </span>
-              , I show up with working React, Next.js, and WordPress prototypes so
-              every decision goes into craft, performance, and user experience.
+              , I build working React, Next.js, and WordPress prototypes early so
+              more time goes into layout, accessibility, Core Web Vitals, and user
+              experience.
             </p>
           </div>
         </div>
@@ -196,11 +228,11 @@ const AiCanvas = () => {
             <div className="px-3 pt-4 pb-2 flex items-start justify-between gap-4">
               <div>
                 <h3 className="text-base font-bold tracking-tight text-[#111111]">
-                  Pixel-perfect UI in React &amp; Next.js.
+                  Clean UI in React &amp; Next.js.
                 </h3>
                 <p className="mt-1 text-xs sm:text-sm text-[#525252]">
                   Responsive layouts, design tokens, and accessible components tested
-                  across real devices before shipping.
+                  on real phones and desktops before launch.
                 </p>
               </div>
               <span className="text-xs font-mono text-black/35 shrink-0">01</span>
@@ -453,8 +485,8 @@ const AiCanvas = () => {
                 Context, tools, limits.
               </h3>
               <p className="mt-1 text-xs sm:text-sm text-[#525252] leading-relaxed">
-                I know what AI models excel at, how to structure clean prompts &amp;
-                component specs, and where to verify every detail manually.
+                I know where AI helps, how to write clear component specs, and which
+                layout or accessibility details need manual review.
               </p>
             </div>
           </div>
@@ -531,6 +563,59 @@ const AiCanvas = () => {
               </p>
             </div>
           </div>
+        </div>
+
+        {/* Bottom 4-Column AI Tools & MCP Workflow */}
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {AI_STACK_CARDS.map((tool) => (
+            <div
+              key={tool.name}
+              className="ai-canvas-card group rounded-2xl border border-black/10 bg-[#faf9f6] p-5 flex flex-col justify-between transition-all duration-300 hover:border-black/20 hover:shadow-[0_14px_30px_-18px_rgba(0,0,0,0.16)]"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div className="w-10 h-10 rounded-xl border border-black/10 bg-white flex items-center justify-center p-2 shadow-xs">
+                  {tool.icon ? (
+                    <Image
+                      src={tool.icon}
+                      alt={tool.name}
+                      width={24}
+                      height={24}
+                      className="w-6 h-6 object-contain"
+                    />
+                  ) : (
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className="w-5 h-5 text-[#111111]"
+                      aria-hidden="true"
+                    >
+                      <circle cx="6" cy="7" r="2.5" stroke="currentColor" strokeWidth="1.8" />
+                      <circle cx="18" cy="7" r="2.5" stroke="currentColor" strokeWidth="1.8" />
+                      <circle cx="12" cy="17" r="2.5" stroke="currentColor" strokeWidth="1.8" />
+                      <path
+                        d="M8.2 8.2L10.8 14.8M15.8 8.2L13.2 14.8M8.5 7H15.5"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  )}
+                </div>
+                <span className="px-2.5 py-0.5 rounded-full border border-black/15 bg-white text-[10px] font-mono font-semibold text-[#111111]">
+                  {tool.role}
+                </span>
+              </div>
+
+              <div className="mt-4">
+                <h3 className="text-sm sm:text-base font-bold tracking-tight text-[#111111]">
+                  {tool.name}
+                </h3>
+                <p className="mt-1 text-xs text-[#525252] leading-relaxed">
+                  {tool.detail}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

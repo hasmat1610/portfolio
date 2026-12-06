@@ -10,9 +10,9 @@ const contactBar = {
     },
     {
       type: "phone",
-      label: "9265804775",
+      label: "+91 92658 04775",
       icon: "/images/icon/call-icon.svg",
-      link: "tel:+9265804775"
+      link: "tel:+919265804775"
     }
   ],
 };
@@ -97,16 +97,16 @@ description: "Completed Web Designing course at Xplora Design Skool, Ahmedabad, 
 const contactLinks = {
   socialLinks: [
     {
-      title: "Dribble",
-      href: "/"
+      title: "Dribbble",
+      href: "https://dribbble.com"
     },
     {
       title: "Facebook",
-      href: "/"
+      href: "https://www.facebook.com"
     },
     {
       title: "LinkedIn",
-      href: "/"
+      href: "https://www.linkedin.com/in/hasmat-patel/"
     },
   ],
   contactInfo: [
@@ -117,8 +117,8 @@ const contactLinks = {
     },
     {
       type: "phone",
-      label: "+9265804775",
-      link: "tel:+9265804775"
+      label: "+91 92658 04775",
+      link: "tel:+919265804775"
     }
   ]
 }

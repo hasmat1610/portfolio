@@ -31,7 +31,7 @@
 
 @layer utilities {
   .container {
-    @apply w-full max-w-[80rem] mx-auto mt-0 mb-0 py-0 sm:px-7 px-5;
+    @apply w-full max-w-[1800px] mx-auto mt-0 mb-0 py-0 sm:px-7 px-5;
   }
 
   .label {
@@ -115,7 +115,7 @@
   }
 
   .animate-hero-marquee {
-    animation: hero-marquee 65s linear infinite;
+    animation: hero-marquee 28s linear infinite;
   }
 
   .animate-hero-marquee:hover {

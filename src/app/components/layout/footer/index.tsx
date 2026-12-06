@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 const SOCIAL_PILLS = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com",
+    href: "https://www.linkedin.com/in/hasmat-patel/",
     rotate: "-rotate-2",
     external: true,
     ariaLabel: "Hasmat Patel on LinkedIn",
@@ -161,7 +161,7 @@ const Footer = () => {
         <meta itemProp="addressRegion" content="Gujarat" />
         <meta itemProp="addressCountry" content="India" />
       </div>
-      <div className="w-full px-5 md:px-10 max-w-6xl mx-auto">
+      <div className="w-full px-5 md:px-10 max-w-[1800px] mx-auto">
         {/* Top Row: Location Headline + Portfolio Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
           {/* Left Copy */}
@@ -173,7 +173,7 @@ const Footer = () => {
                 <br />
                 Next.js, WordPress &amp;
                 <br />
-                UI/UX experiences.
+                UI/UX websites.
               </span>
             </h2>
           </div>

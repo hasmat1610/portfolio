@@ -1,172 +1,165 @@
 "use client";
-import { ArrowRight } from "lucide-react";
+
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { workData } from "@/data/work-data";
 
-// Type for a project item
-interface Technology {
-  label: string;
-  color: string;
-}
-interface WorkItem {
-  image: string;
-  title: string;
-  description: string;
-  website: string;
-  technologies: Technology[];
-  slug: string;
-}
+gsap.registerPlugin(ScrollTrigger);
+
+type FilterKey = "all" | "react" | "wordpress";
+
+const FILTERS: { key: FilterKey; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "react", label: "React & Next.js" },
+  { key: "wordpress", label: "WordPress" },
+];
 
 const LatestWork = () => {
-  const [workData, setWorkData] = useState<WorkItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
+
+  const filteredWorks =
+    activeFilter === "all"
+      ? workData
+      : workData.filter((item) => item.category === activeFilter);
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const res = await fetch("/api/work-data");
-        if (!res.ok) throw new Error("Failed to fetch");
-        const data = await res.json();
-        setWorkData(data?.workData || []);
-      } catch (error) {
-        console.error("Error fetching work data:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+    const el = sectionRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    fetchData();
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".work-card",
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 78%",
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, []);
 
-  // simple color mapping → you can extend this
-const colorClasses: Record<string, string> = {
-    cgblue: "bg-gradient-to-tr from-[#61dafb] to-[#2a88bd]",
-    green: "bg-gradient-to-tr from-[#8cc84b] to-[#5a8030]",
-    purple: "bg-gradient-to-tr from-[#21759b] to-[#1a5773]",
-    lottie: "bg-gradient-to-tr from-[#00ddb3] to-[#009b7d]",
-    gsap: "bg-gradient-to-tr from-[#00d1b2] to-[#009982]",
-    blue: "bg-gradient-to-tr from-[#7952b3] to-[#553c80]",
-    azuredream: "bg-gradient-to-tr from-[#38bdf8] to-[#2563eb]",
-    pink: "bg-gradient-to-tr from-[#cd6799] to-[#9e4f74]",
-    black: "bg-gradient-to-tr from-[#333333] to-[#000000]",
-    orange: "bg-gradient-to-tr from-[#ff9f43] to-[#e67e22]",
-    yellow: "bg-gradient-to-tr from-[#f1c40f] to-[#d4ac0d]",
-};
-
   return (
-    <section id="works" className="latest-work-section cv" aria-labelledby="latest-works-heading">
-      <div className="bg-softGray">
-        <div className="container">
-          <div className="py-16 md:py-20">
-            {/* Section Header */}
-            <div className="flex items-center justify-between gap-2 border-b border-black/25 pb-7 mb-9 md:mb-16">
-              <h2 id="latest-works-heading">Latest Works</h2>
-              <p className="text-base md:text-xl text-blue-500">
-                {/* ({workData.length.toString().padStart(2, "0")}) */}
-                ( 04 )
-              </p>
-            </div>
-
-            {/* Loading State */}
-            {loading && (
-              <p className="text-center text-gray-500" role="status" aria-live="polite" aria-busy="true">
-                Loading projects...
-              </p>
-            )}
-
-            {/* Empty State */}
-            {!loading && workData.length === 0 && (
-              <p className="text-center text-gray-500" role="status" aria-live="polite">
-                No projects available at the moment.
-              </p>
-            )}
-
-            {/* Projects Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-10 xl:gap-y-12">
-              {workData.map(
-                ({ image, title, description, website, slug, technologies }) => (
-                  <div
-                    key={slug}
-                    className="group flex flex-col gap-3 xl:gap-6"
-                  >
-                    {/* Project Thumbnail */}
-                    <div className="relative">
-                      <Image
-                        src={image}
-                        alt={title}
-                        width={570}
-                        height={360}
-                        className="rounded-lg w-full h-[260px] md:h-[300px] lg:h-[420px] object-cover"
-                      />
-                      <Link
-                        // href={`/${slug}`}
-                        href={website}
-                        className="absolute inset-0 hidden group-hover:flex items-center justify-center rounded-lg bg-primary/15 backdrop-blur-sm"
-                        aria-label={`Open ${title}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <svg
-                          width="65"
-                          height="64"
-                          viewBox="0 0 65 64"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <rect
-                            x="0.333"
-                            width="64"
-                            height="64"
-                            rx="32"
-                            fill="#2b7fff"
-                          />
-                          <path
-                            d="M25.6667 25.3333H39M39 25.3333V38.6666M39 25.3333L25.6667 38.6666"
-                            stroke="#fff"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      </Link>
-                    </div>
-
-                    {/* Project Content */}
-                    <div className="flex flex-col gap-2">
-                      <div className="flex items-center justify-between">
-                        <Link
-                          href={website}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center flex-wrap gap-3 group-hover:text-blue-500"
-                          aria-label={`Visit ${title} website`}
-                        >
-                          <h3 className="text-lg md:text-xl xl:text-2xl font-semibold">{title}</h3>
-                          <ArrowRight className="h-6 w-6 transition-all duration-300" />
-                        </Link>
-                      </div>
-                      <p className="text-gray-700">{description}</p>
-
-                      {/* Technologies Badges */}
-                      <div className="flex flex-wrap gap-2 mt-2">
-                        {technologies?.map((tech, idx) => (
-                          <span
-                            key={idx}
-                            className={`px-3 py-1 text-xs font-medium text-white rounded-full shadow-sm ${
-                              colorClasses[tech.color] || "bg-gray-600"
-                            }`}
-                          >
-                            {tech.label}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                )
-              )}
-            </div>
+    <section
+      ref={sectionRef}
+      id="works"
+      className="bg-white text-[#111111] border-t border-black/10 py-20 md:py-28 cv"
+      aria-labelledby="latest-works-heading"
+    >
+      <div className="w-full px-5 md:px-8 max-w-[1800px] mx-auto">
+        {/* Editorial Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-10 md:mb-14 border-b border-black/10">
+          <div>
+            <span className="inline-block text-[11px] font-mono uppercase tracking-[0.12em] text-[#ff4d1c] font-semibold mb-3">
+              / Selected Works ({filteredWorks.length.toString().padStart(2, "0")})
+            </span>
+            <h2
+              id="latest-works-heading"
+              className="text-4xl sm:text-5xl md:text-[56px] font-bold tracking-[-0.04em] leading-[1.03] text-[#111111]"
+            >
+              Shipped work.{" "}
+              <span className="text-[#999999]">Built for speed.</span>
+            </h2>
           </div>
+
+          {/* Filter Pills */}
+          <div
+            className="inline-flex flex-wrap items-center rounded-full border-2 border-[#111111] bg-[#faf9f6] p-1 shadow-[2px_2px_0_#111111] self-start md:self-auto"
+            role="tablist"
+            aria-label="Filter projects by technology"
+          >
+            {FILTERS.map((filter) => {
+              const isActive = activeFilter === filter.key;
+              return (
+                <button
+                  key={filter.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveFilter(filter.key)}
+                  className={`px-3.5 sm:px-4 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                    isActive
+                      ? "bg-[#111111] text-white"
+                      : "text-[#111111]/75 hover:text-[#111111]"
+                  }`}
+                >
+                  {filter.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 2-Column Editorial Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12 md:gap-y-14">
+          {filteredWorks.map(({ image, title, description, website, slug, technologies }) => (
+            <article key={slug} className="work-card group flex flex-col">
+              {/* Project Thumbnail */}
+              <Link
+                href={website}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit ${title} website`}
+                className="relative block overflow-hidden rounded-2xl border border-black/10 bg-[#faf9f6] aspect-[16/10]"
+              >
+                <Image
+                  src={image}
+                  alt={title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                />
+                {/* Subtle Live Pill (visible on hover/focus, and unobtrusive on mobile) */}
+                <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 rounded-full border border-[#111111] bg-white/95 backdrop-blur-sm px-3.5 py-1.5 text-xs font-bold text-[#111111] shadow-[2px_2px_0_#111111] md:opacity-0 md:translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-300">
+                  <span>Visit Site</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#ff4d1c]" aria-hidden="true" />
+                </span>
+              </Link>
+
+              {/* Editorial Metadata Below Image */}
+              <div className="mt-4 flex flex-col gap-1.5">
+                <div className="flex items-center justify-between gap-3">
+                  <Link
+                    href={website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#111111] group-hover:text-[#ff4d1c] transition-colors"
+                  >
+                    <span>{title}</span>
+                    <ArrowUpRight
+                      className="w-4 h-4 opacity-60 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
+
+                {/* Minimal Reference-Style Parenthetical Tech Line */}
+                <p className="text-xs font-mono text-[#525252]">
+                  ( {technologies.map((t) => t.label).join(" · ")} )
+                </p>
+
+                <p className="mt-1 text-sm text-[#525252] leading-relaxed line-clamp-2">
+                  {description}
+                </p>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

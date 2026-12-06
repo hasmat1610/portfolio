@@ -21,10 +21,16 @@ const SCROLL_STEPS = [
     headline: "Senior Frontend Developer",
     text: (
       <>
-        I&apos;m <span className="text-[#111111] font-semibold">Hasmat Patel</span> — a{" "}
-        <span className="text-[#ff4d1c] font-semibold">Senior Frontend Developer</span>{" "}
-        with <span className="text-[#111111] font-semibold">8.8+ years</span> crafting
-        fast, responsive, pixel-perfect web applications.
+        I&apos;m <span className="text-[#111111] font-semibold">Hasmat Patel</span>, a{" "}
+        <span className="text-[#ff4d1c] font-semibold">
+          Senior Frontend Developer &amp; UI Designer
+        </span>{" "}
+        in{" "}
+        <span className="text-[#111111] font-semibold">
+          Ahmedabad, Gujarat, India
+        </span>
+        , with <span className="text-[#111111] font-semibold">8.8+ years</span> building
+        fast, responsive web apps.
       </>
     ),
   },
@@ -33,10 +39,10 @@ const SCROLL_STEPS = [
     headline: "Design-to-Code Precision",
     text: (
       <>
-        Translating <span className="text-[#111111] font-semibold">Figma &amp; Sketch</span>{" "}
-        systems into scalable{" "}
+        Turning <span className="text-[#111111] font-semibold">Figma &amp; Sketch</span>{" "}
+        designs into clean{" "}
         <span className="text-[#111111] font-semibold">React.js, Next.js &amp; WordPress</span>{" "}
-        architectures—cutting frontend delivery time by{" "}
+        code, cutting frontend delivery time by{" "}
         <span className="text-[#ff4d1c] font-semibold">40%</span>.
       </>
     ),
@@ -46,12 +52,11 @@ const SCROLL_STEPS = [
     headline: "AI-Accelerated Craft",
     text: (
       <>
-        Leveraging{" "}
+        Using{" "}
         <span className="text-[#ff4d1c] font-semibold">
-          Claude Code, Antigravity IDE, ChatGPT, Lovable.dev &amp; Cursor
+          Google Antigravity, Claude, ChatGPT &amp; MCP
         </span>{" "}
-        to rapidly prototype UI, automate repetitive markup, and ship cleaner
-        production code faster.
+        to link design specs with code, prototype faster, and ship clean UI.
       </>
     ),
   },
@@ -60,9 +65,9 @@ const SCROLL_STEPS = [
     headline: "60fps Interactions",
     text: (
       <>
-        Engineering fluid scroll &amp; micro-interactions with{" "}
-        <span className="text-[#111111] font-semibold">GSAP, Framer Motion &amp; Lenis</span>
-        , paired with Core Web Vitals, accessibility, and SEO optimization.
+        Building smooth scroll interactions with{" "}
+        <span className="text-[#111111] font-semibold">GSAP, Framer Motion &amp; Lenis</span>{" "}
+        while tuning Core Web Vitals, accessibility, and technical SEO.
       </>
     ),
   },
@@ -72,9 +77,9 @@ const SCROLL_STEPS = [
     text: (
       <>
         <span className="text-[#ff4d1c] font-semibold">100+ shipped projects</span> for{" "}
-        <span className="text-[#111111] font-semibold">50+ happy clients</span> across
-        Techuz, Nyusoft &amp; Citrusbug—turning complex ideas into intuitive digital
-        products.
+        <span className="text-[#111111] font-semibold">50+ clients</span> across
+        Techuz, Nyusoft &amp; Citrusbug, turning complex requirements into fast,
+        usable websites.
       </>
     ),
   },
@@ -147,7 +152,7 @@ const AboutMe = () => {
         {/* Subtle 2% Opacity Watermark Name Flanking Portrait (Equal Left/Right Spacing) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none hidden md:grid grid-cols-2 items-center gap-[230px] lg:gap-[260px] w-full max-w-6xl px-4 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+          className="pointer-events-none select-none hidden md:grid grid-cols-2 items-center gap-[230px] lg:gap-[260px] w-full max-w-[1800px] px-4 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
         >
           <span className="text-right text-[clamp(4rem,9.5vw,8rem)] font-bold tracking-[-0.05em] leading-none text-[#111111] opacity-[0.02]">
             Hasmat

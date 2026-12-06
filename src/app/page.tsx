@@ -9,11 +9,11 @@ const page = () => {
   return (
     <>
       <HeroSection />
+      <LatestWork />
       <AboutMe />
       <AiCanvas />
       <ExperienceSec />
       <EducationSkills />
-      <LatestWork />
     </>
   )
 }

@@ -1,16 +1,21 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import gsap from "gsap";
+import { useState, useEffect, useRef } from "react";
+import { RollingText } from "../../shared/rolling-text";
 
 const Header = () => {
+  const headerRef = useRef<HTMLElement>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [headerHeight, setHeaderHeight] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
 
   const menuItems = [
+    { id: "works", label: "Works" },
     { id: "about", label: "About" },
     { id: "experience", label: "Experience" },
     { id: "education", label: "Skills" },
-    { id: "works", label: "Works" },
     { id: "contact", label: "Contact" },
   ];
 
@@ -21,8 +26,71 @@ const Header = () => {
     const handleResize = () => {
       if (headerEl) setHeaderHeight(headerEl.offsetHeight);
     };
+
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+
+      const scrollPos = window.scrollY + (headerEl?.offsetHeight ?? 72) + 120;
+      const ids = ["works", "about", "experience", "education", "contact"];
+      let current = "";
+
+      for (const id of ids) {
+        const section = document.getElementById(id);
+        if (section) {
+          const top = section.getBoundingClientRect().top + window.scrollY;
+          if (scrollPos >= top) {
+            current = id;
+          }
+        }
+      }
+
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60) {
+        current = "contact";
+      }
+
+      setActiveSection(current);
+    };
+
+    handleScroll();
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isMobileMenuOpen) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMobileMenuOpen]);
+
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".header-reveal",
+        { y: -14, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.55,
+          stagger: 0.06,
+          ease: "power3.out",
+          clearProps: "transform",
+        }
+      );
+    }, headerRef);
+
+    return () => ctx.revert();
   }, []);
 
   const scrollToSection = (id: string) => {
@@ -44,16 +112,21 @@ const Header = () => {
   return (
     <header
       id="header"
-      className="absolute top-0 left-0 w-full z-40 bg-transparent"
+      ref={headerRef}
+      className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 ${
+        isScrolled
+          ? "bg-[#faf9f6]/85 backdrop-blur-md border-b border-black/5 shadow-[0_4px_20px_-12px_rgba(0,0,0,0.1)]"
+          : "bg-transparent border-b border-transparent"
+      }`}
       role="banner"
     >
       <div className="py-3.5 md:py-4 px-5 md:px-8 relative">
-        <div className="w-full flex justify-between items-center">
+        <div className="w-full max-w-[1800px] mx-auto flex justify-between items-center">
           {/* Logo */}
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 cursor-pointer focus:outline-none"
+            className="header-reveal inline-flex items-center gap-2 cursor-pointer focus:outline-none"
           >
             <span className="inline-flex items-center justify-center w-6 h-6 rounded-[4px] bg-[#ff4d1c] text-white shrink-0">
               <svg
@@ -81,34 +154,47 @@ const Header = () => {
           </button>
 
           {/* Desktop Centered Navigation */}
-          <nav className="hidden lg:block" aria-label="Primary">
+          <nav className="header-reveal hidden lg:block" aria-label="Primary">
             <ul className="flex items-center gap-x-7">
-              {menuItems.map((item) => (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection(item.id)}
-                    className="text-sm font-medium text-[#0c0c0c]/85 hover:text-[#0c0c0c] cursor-pointer transition-colors focus:outline-none"
-                  >
-                    {item.label}
-                  </button>
-                </li>
-              ))}
+              {menuItems.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => scrollToSection(item.id)}
+                      className={`relative text-sm font-medium cursor-pointer transition-colors focus:outline-none ${
+                        isActive
+                          ? "text-[#ff4d1c] font-semibold"
+                          : "text-[#0c0c0c]/80 hover:text-[#0c0c0c]"
+                      }`}
+                    >
+                      {item.label}
+                      {isActive && (
+                        <span
+                          className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#ff4d1c]"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
           {/* Right CTA + Mobile Menu Button */}
-          <div className="flex items-center gap-3">
+          <div className="header-reveal flex items-center gap-3">
             <a
               href="/hasmat-resume.pdf"
               download
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-2.5 rounded-[4px] border border-black/10 bg-[#f2f1ed] hover:bg-[#e7e5df] px-4 py-2.5 text-sm font-medium text-[#0c0c0c] cursor-pointer transition-colors"
+              className="group hidden sm:inline-flex items-center gap-2.5 rounded-[4px] border border-black/10 bg-[#f2f1ed] hover:bg-[#e7e5df] px-4 py-2.5 text-sm font-medium text-[#0c0c0c] cursor-pointer transition-colors"
             >
-              <span>Download Resume</span>
+              <RollingText text="Download Resume" />
               <span
-                className="w-2 h-2 rounded-full bg-[#ff4d1c]"
+                className="w-2 h-2 rounded-full bg-[#ff4d1c] transition-transform duration-300 group-hover:scale-125"
                 aria-hidden="true"
               />
             </a>
