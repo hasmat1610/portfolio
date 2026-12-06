@@ -3,10 +3,6 @@
 @custom-variant dark (&:is(.dark *));
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     margin: 0;
     padding: 0;
@@ -42,10 +38,9 @@
     @apply w-full border-b border-gray focus:border-primary focus:outline-none py-2;
   }
 
-  /* Content-visibility utility: speeds initial render of off-screen sections */
+  /* Content-visibility helper disabled for ScrollTrigger compatibility */
   .cv {
-    content-visibility: auto;
-    contain-intrinsic-size: 1000px 1px;
+    content-visibility: visible;
   }
 }
 

@@ -3,6 +3,7 @@ import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import Header from "./components/layout/header";
 import Footer from "./components/layout/footer";
+import { SmoothScroll } from "./components/shared/smooth-scroll";
 
 const bricolageGrotesque = Bricolage_Grotesque({
   variable: "--font-geist-sans",
@@ -10,8 +11,35 @@ const bricolageGrotesque = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Hasmat Patel | Senior Frontend Developer & UI Designer | 8.8+ Years Experience",
-  description: "I'm Hasmat Patel, a Senior Frontend Developer and UI Designer based in Ahmedabad, Gujarat, India. 8.8+ years of experience crafting responsive, pixel-perfect, and accessible web interfaces in React.js, Next.js, and WordPress.",
+  metadataBase: new URL("https://hasmat.vercel.app"),
+  title: "Hasmat Patel | Senior Frontend Developer | 8+ Years Experience",
+  description: "Hasmat Patel — Senior Frontend Developer based in Ahmedabad, India. 8+ years building responsive, accessible web applications in React, Next.js, and WordPress.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://hasmat.vercel.app/",
+    siteName: "Hasmat Patel",
+    title: "Hasmat Patel | Senior Frontend Developer",
+    description:
+      "Senior Frontend Developer based in Ahmedabad, India. 8+ years building responsive web applications in React, Next.js, and WordPress.",
+    images: [
+      {
+        url: "/images/work/showcase/insyd.jpg",
+        width: 1200,
+        height: 675,
+        alt: "Hasmat Patel — Senior Frontend Developer & UI Designer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hasmat Patel | Senior Frontend Developer",
+    description:
+      "Senior Frontend Developer based in Ahmedabad, India. 8+ years building responsive web applications in React, Next.js, and WordPress.",
+    images: ["/images/work/showcase/insyd.jpg"],
+  },
   keywords: [
     "Hasmat Patel",
     "UI Developer",
@@ -44,11 +72,40 @@ export default function RootLayout({
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:bg-black focus:text-white focus:px-4 focus:py-2 focus:rounded">
           Skip to main content
         </a>
+        <SmoothScroll />
         <Header />
         <main id="main-content" role="main">
           {children}
         </main>
         <Footer/>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              url: "https://hasmat.vercel.app/",
+              name: "Hasmat Patel",
+              author: {
+                "@type": "Person",
+                name: "Hasmat Patel",
+                url: "https://hasmat.vercel.app/",
+                jobTitle: "Senior Frontend & UI Developer",
+                worksFor: {
+                  "@type": "Organization",
+                  name: "ManekTech",
+                },
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: "Ahmedabad",
+                  addressRegion: "Gujarat",
+                  addressCountry: "IN",
+                },
+                sameAs: ["https://www.linkedin.com/in/hasmat-patel/"],
+              },
+            }),
+          }}
+        />
       </body>
     </html>
   );

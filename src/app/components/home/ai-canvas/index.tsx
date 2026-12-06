@@ -47,6 +47,9 @@ const AiCanvas = () => {
   // Card 01: Interactive UI tab cycle
   const [activeTab, setActiveTab] = useState(0);
 
+  // Card 02: Independent WordPress toggle state
+  const [wpToggled, setWpToggled] = useState(false);
+
   // Card 03: Animated PR pipeline step
   const [prStep, setPrStep] = useState(3);
 
@@ -55,6 +58,7 @@ const AiCanvas = () => {
   const [isHolding, setIsHolding] = useState(false);
   const [shipped, setShipped] = useState(false);
   const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const tabTimer = setInterval(() => {
@@ -113,6 +117,7 @@ const AiCanvas = () => {
 
   const handleHoldStart = () => {
     if (holdTimerRef.current) clearTimeout(holdTimerRef.current);
+    if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
     setIsHolding(true);
     setShipped(false);
     setHoldProgress(100);
@@ -123,10 +128,18 @@ const AiCanvas = () => {
 
   const handleHoldEnd = () => {
     if (holdTimerRef.current) clearTimeout(holdTimerRef.current);
+    if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
     setIsHolding(false);
     setHoldProgress(0);
-    setTimeout(() => setShipped(false), 1200);
+    resetTimerRef.current = setTimeout(() => setShipped(false), 1200);
   };
+
+  useEffect(() => {
+    return () => {
+      if (holdTimerRef.current) clearTimeout(holdTimerRef.current);
+      if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+    };
+  }, []);
 
   return (
     <section
@@ -138,20 +151,24 @@ const AiCanvas = () => {
         {/* Top Editorial Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start mb-12 md:mb-16">
           <div className="lg:col-span-7">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-black/30 text-[10px] font-medium tracking-[0.06em] uppercase text-[#0c0c0c] mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#ff4d1c]" aria-hidden="true" />
+              <span>AI &amp; MCP Workflow</span>
+            </span>
             <h2 className="text-4xl sm:text-5xl md:text-[56px] font-bold tracking-[-0.04em] leading-[1.03]">
-              <span className="block text-[#111111]">AI is my new canvas.</span>
-              <span className="block text-[#999999]">The taste is still mine.</span>
+              <span className="block text-[#111111]">Using AI to improve</span>
+              <span className="block text-[#999999]">my development workflow.</span>
             </h2>
           </div>
           <div className="lg:col-span-5">
             <p className="text-sm sm:text-[15px] text-[#525252] leading-relaxed">
-              I treat AI like any other frontend tool. Using{" "}
+              I use tools like{" "}
               <span className="font-semibold text-[#111111]">
-                Google Antigravity, Claude, ChatGPT &amp; MCP
-              </span>
-              , I build working React, Next.js, and WordPress prototypes early so
-              more time goes into layout, accessibility, Core Web Vitals, and user
-              experience.
+                Claude, ChatGPT, Google Antigravity &amp; Figma MCP
+              </span>{" "}
+              to explore ideas, speed up development, and handle repetitive tasks.
+              I remain responsible for component architecture, code quality,
+              accessibility, and the final user experience.
             </p>
           </div>
         </div>
@@ -161,12 +178,9 @@ const AiCanvas = () => {
           {/* Card 01: UI & Design Systems (iPhone-style Interactive Frame) */}
           <div className="ai-canvas-card group rounded-2xl border border-black/10 bg-[#faf9f6] p-3 flex flex-col transition-all duration-300 hover:border-black/20 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.14)]">
             <div className="relative rounded-xl bg-white border border-black/5 h-[270px] sm:h-[300px] flex items-center justify-center overflow-hidden p-4">
-              <span className="ai-float-badge absolute top-4 left-4 -rotate-3 px-3 py-1 rounded-full border-2 border-[#111111] bg-white text-[11px] font-bold tracking-tight shadow-[2px_2px_0_#111111] z-10">
+              <span className="ai-float-badge absolute top-4 left-4 px-3 py-1 rounded-full border border-black/25 bg-white text-[10px] font-medium uppercase tracking-[0.04em] text-[#0c0c0c] z-10">
                 Next.js / Tailwind
               </span>
-
-              {/* Subtle side swipe arcs */}
-              <div className="w-[14px] h-10 border-l border-black/15 rounded-l-full mr-3 hidden sm:block" />
 
               {/* iPhone-style Frame */}
               <div className="relative w-[178px] h-[235px] rounded-[26px] border-[3px] border-[#e8e8e6] bg-white shadow-[0_18px_40px_-14px_rgba(0,0,0,0.16)] p-3 flex flex-col justify-between transition-transform duration-300 group-hover:-translate-y-1">
@@ -222,8 +236,6 @@ const AiCanvas = () => {
                   })}
                 </div>
               </div>
-
-              <div className="w-[14px] h-10 border-r border-black/15 rounded-r-full ml-3 hidden sm:block" />
             </div>
             <div className="px-3 pt-4 pb-2 flex items-start justify-between gap-4">
               <div>
@@ -242,15 +254,15 @@ const AiCanvas = () => {
           {/* Card 02: WordPress & CMS Craft (Interactive Toggle) */}
           <div className="ai-canvas-card group rounded-2xl border border-black/10 bg-[#faf9f6] p-3 flex flex-col transition-all duration-300 hover:border-black/20 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.14)]">
             <div className="relative rounded-xl bg-white border border-black/5 h-[270px] sm:h-[300px] flex flex-col items-center justify-center overflow-hidden p-6">
-              <span className="ai-float-badge absolute top-4 left-4 -rotate-3 px-3 py-1 rounded-full border-2 border-[#111111] bg-white text-[11px] font-bold tracking-tight shadow-[2px_2px_0_#111111]">
-                WordPress &amp; ACF
+              <span className="ai-float-badge absolute top-4 left-4 px-3 py-1 rounded-full border border-black/25 bg-white text-[10px] font-medium uppercase tracking-[0.04em] text-[#0c0c0c]">
+                {wpToggled ? "Headless WP" : "WordPress & ACF"}
               </span>
 
               <div className="text-center font-bold tracking-[-0.04em] leading-[1.12] text-2xl sm:text-3xl text-[#111111]">
                 <div>
                   Every{" "}
-                  <span className="ai-float-badge inline-block px-2.5 py-0.5 rounded-lg bg-[#111111] text-white text-sm align-middle">
-                    block
+                  <span className="ai-float-badge inline-block px-2.5 py-0.5 rounded-lg bg-[#0c0c0c] text-white text-sm align-middle">
+                    {wpToggled ? "headless" : "block"}
                   </span>{" "}
                   layout
                 </div>
@@ -259,30 +271,37 @@ const AiCanvas = () => {
                   {/* Interactive Pill Toggle Switch */}
                   <button
                     type="button"
+                    aria-pressed={wpToggled}
                     aria-label="Toggle custom WordPress build"
-                    onClick={() => setActiveTab((prev) => (prev + 1) % UI_TABS.length)}
+                    onClick={() => setWpToggled((prev) => !prev)}
                     className={`inline-flex items-center w-12 h-7 rounded-full p-1 transition-colors duration-300 cursor-pointer shadow-inner ${
-                      activeTab % 2 === 0 ? "bg-[#e5e5e3]" : "bg-[#2563eb]"
+                      wpToggled ? "bg-[#ff4d1c]" : "bg-[#e5e5e3]"
                     }`}
                   >
                     <span
                       className={`w-5 h-5 rounded-full bg-white shadow transition-transform duration-300 ${
-                        activeTab % 2 === 0 ? "translate-x-0" : "translate-x-5"
+                        wpToggled ? "translate-x-5" : "translate-x-0"
                       }`}
                     />
                   </button>
                   <span>is</span>
                 </div>
                 <div className="mt-1.5">
-                  custom{" "}
-                  <span className="ai-float-badge inline-block px-2.5 py-0.5 rounded-lg bg-[#ff4d1c] text-white text-sm align-middle">
-                    fast
+                  {wpToggled ? "99" : "custom"}{" "}
+                  <span
+                    className={`ai-float-badge inline-block px-2.5 py-0.5 rounded-lg text-white text-sm align-middle transition-colors duration-300 ${
+                      wpToggled ? "bg-[#16a34a]" : "bg-[#ff4d1c]"
+                    }`}
+                  >
+                    {wpToggled ? "score" : "fast"}
                   </span>
                 </div>
               </div>
 
               <div className="mt-6 text-[10px] font-mono tracking-wider text-black/40">
-                gutenberg · elementor · acf pro · wp rocket
+                {wpToggled
+                  ? "headless wp · wpgraphql · next.js · 99 pagespeed"
+                  : "gutenberg · elementor · acf pro · wp rocket"}
               </div>
             </div>
             <div className="px-3 pt-4 pb-2 flex items-start justify-between gap-4">
@@ -302,7 +321,7 @@ const AiCanvas = () => {
           {/* Card 03: From Frame to Merged PR */}
           <div className="ai-canvas-card group rounded-2xl border border-black/10 bg-[#faf9f6] p-3 flex flex-col transition-all duration-300 hover:border-black/20 hover:shadow-[0_18px_40px_-20px_rgba(0,0,0,0.14)]">
             <div className="relative rounded-xl bg-white border border-black/5 h-[260px] sm:h-[290px] flex flex-col items-center justify-center overflow-hidden p-5">
-              <span className="ai-float-badge absolute top-4 left-4 -rotate-3 px-3 py-1 rounded-full border-2 border-[#111111] bg-white text-[11px] font-bold tracking-tight shadow-[2px_2px_0_#111111]">
+              <span className="ai-float-badge absolute top-4 left-4 px-3 py-1 rounded-full border border-black/25 bg-white text-[10px] font-medium uppercase tracking-[0.04em] text-[#0c0c0c]">
                 React · Git
               </span>
 
@@ -373,11 +392,11 @@ const AiCanvas = () => {
             <div className="px-3 pt-4 pb-2 flex items-start justify-between gap-4">
               <div>
                 <h3 className="text-base font-bold tracking-tight text-[#111111]">
-                  From frame to merged PR.
+                  From Figma to production code.
                 </h3>
                 <p className="mt-1 text-xs sm:text-sm text-[#525252]">
-                  I design whole sections, write clean production code, and open
-                  review-ready PRs that cut delivery time by 40%.
+                  I build reusable UI sections from Figma specs, verify responsive
+                  states, and open clean, review-ready pull requests.
                 </p>
               </div>
               <span className="text-xs font-mono text-black/35 shrink-0">03</span>
@@ -394,7 +413,7 @@ const AiCanvas = () => {
                 backgroundSize: "18px 18px",
               }}
             >
-              <span className="ai-float-badge absolute top-4 left-4 -rotate-3 px-3 py-1 rounded-full border-2 border-[#111111] bg-white text-[11px] font-bold tracking-tight shadow-[2px_2px_0_#111111]">
+              <span className="ai-float-badge absolute top-4 left-4 px-3 py-1 rounded-full border border-black/25 bg-white text-[10px] font-medium uppercase tracking-[0.04em] text-[#0c0c0c]">
                 Motion
               </span>
 
@@ -409,8 +428,20 @@ const AiCanvas = () => {
                   onMouseLeave={handleHoldEnd}
                   onTouchStart={handleHoldStart}
                   onTouchEnd={handleHoldEnd}
-                  className={`relative overflow-hidden px-7 py-3.5 rounded-full bg-[#111111] text-white text-sm font-semibold shadow-[0_14px_30px_-8px_rgba(0,0,0,0.4)] cursor-pointer transition-transform duration-200 select-none ${
-                    isHolding ? "scale-95" : "hover:scale-[1.04]"
+                  onKeyDown={(e) => {
+                    if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+                      e.preventDefault();
+                      handleHoldStart();
+                    }
+                  }}
+                  onKeyUp={(e) => {
+                    if (e.key === " " || e.key === "Enter") {
+                      e.preventDefault();
+                      handleHoldEnd();
+                    }
+                  }}
+                  className={`relative overflow-hidden px-7 py-3.5 rounded-[6px] bg-[#0c0c0c] text-white text-sm font-medium shadow-[0_14px_30px_-8px_rgba(0,0,0,0.4)] cursor-pointer transition-transform duration-200 select-none ${
+                    isHolding ? "scale-95" : "hover:scale-[1.03]"
                   }`}
                 >
                   <span
@@ -430,11 +461,12 @@ const AiCanvas = () => {
             <div className="px-3 pt-4 pb-2 flex items-start justify-between gap-4">
               <div>
                 <h3 className="text-base font-bold tracking-tight text-[#111111]">
-                  Interfaces you can feel.
+                  Adding motion where it improves the experience.
                 </h3>
                 <p className="mt-1 text-xs sm:text-sm text-[#525252]">
-                  GSAP timelines, Framer Motion springs, and Lenis smooth scroll
-                  tuned by hand until every state feels right.
+                  I use GSAP and Framer Motion to create smooth transitions, scroll
+                  effects, and interactive elements without hurting usability or
+                  performance.
                 </p>
               </div>
               <span className="text-xs font-mono text-black/35 shrink-0">04</span>
@@ -448,22 +480,22 @@ const AiCanvas = () => {
           <div className="ai-canvas-card group rounded-2xl border border-black/10 bg-[#f5f4f0] p-6 flex flex-col justify-between">
             <div className="h-[130px] flex flex-col items-center justify-center">
               <div className="relative w-full max-w-[230px]">
-                <span className="ai-float-badge absolute -top-7 right-0 rotate-3 px-2.5 py-0.5 rounded-full bg-[#ec4899] text-white text-[10px] font-bold shadow-sm">
+                <span className="ai-float-badge absolute -top-7 right-0 rotate-3 px-2.5 py-0.5 rounded-full bg-[#ff4d1c] text-white text-[10px] font-bold shadow-sm">
                   not past here
                 </span>
-                <div className="h-7 w-full rounded-full border-2 border-[#111111] overflow-hidden flex bg-white">
-                  <div className="w-[62%] h-full bg-[#2563eb] transition-all duration-500 group-hover:w-[70%]" />
+                <div className="h-7 w-full rounded-full border-2 border-[#0c0c0c] overflow-hidden flex bg-white">
+                  <div className="w-[62%] h-full bg-[#0c0c0c] transition-all duration-500 group-hover:w-[70%]" />
                   <div
                     className="flex-1 h-full opacity-35"
                     style={{
                       backgroundImage:
-                        "repeating-linear-gradient(45deg, #ec4899 0, #ec4899 3px, transparent 3px, transparent 7px)",
+                        "repeating-linear-gradient(45deg, #ff4d1c 0, #ff4d1c 3px, transparent 3px, transparent 7px)",
                     }}
                   />
                 </div>
                 <div className="mt-2 flex items-center justify-between text-[9px] font-mono text-black/50">
                   <span>context window</span>
-                  <span className="text-[#db2777]">verify output</span>
+                  <span className="text-[#ff4d1c]">verify output</span>
                 </div>
                 <div className="mt-2.5 flex flex-wrap justify-center gap-1.5 text-[9px] font-mono">
                   {["Claude Code", "Antigravity IDE", "ChatGPT", "Lovable.dev", "Cursor"].map((tag) => (
@@ -478,15 +510,15 @@ const AiCanvas = () => {
               </div>
             </div>
             <div className="mt-5">
-              <span className="inline-block -rotate-2 px-3 py-1 rounded-full border-2 border-[#111111] bg-white text-[10px] font-bold shadow-[2px_2px_0_#111111]">
-                I know how it works
+              <span className="inline-block px-3 py-1 rounded-full border border-black/25 bg-white text-[10px] font-medium uppercase tracking-[0.04em] text-[#0c0c0c]">
+                Workflow Limits
               </span>
               <h3 className="mt-3 text-base font-bold tracking-tight text-[#111111]">
-                Context, tools, limits.
+                Knowing where AI helps.
               </h3>
               <p className="mt-1 text-xs sm:text-sm text-[#525252] leading-relaxed">
-                I know where AI helps, how to write clear component specs, and which
-                layout or accessibility details need manual review.
+                I use AI for scaffolding and quick iterations, then manually verify
+                layout spacing, edge cases, and keyboard accessibility.
               </p>
             </div>
           </div>
@@ -506,11 +538,11 @@ const AiCanvas = () => {
                     WordPress
                   </span>
                 </div>
-                <div className="w-12 h-12 rounded-full bg-[#2563eb] text-white flex items-center justify-center text-xs font-bold shadow-md transition-transform duration-300 group-hover:scale-110">
+                <div className="w-12 h-12 rounded-full bg-[#0c0c0c] text-white flex items-center justify-center text-xs font-bold shadow-md transition-transform duration-300 group-hover:scale-110">
                   hub
                 </div>
                 <div className="flex flex-col gap-1.5 items-start">
-                  <span className="ai-float-badge -rotate-2 px-2.5 py-1 rounded-full border border-[#111111] bg-[#a3e635] text-[10px] font-bold">
+                  <span className="ai-float-badge -rotate-2 px-2.5 py-1 rounded-full border border-[#16a34a] bg-[#16a34a] text-white text-[10px] font-bold">
                     pixel-checked ✓
                   </span>
                   <span className="px-2.5 py-1 rounded-full border border-[#111111] bg-white text-[10px] font-semibold">
@@ -520,15 +552,15 @@ const AiCanvas = () => {
               </div>
             </div>
             <div className="mt-5">
-              <span className="inline-block -rotate-2 px-3 py-1 rounded-full border-2 border-[#111111] bg-white text-[10px] font-bold shadow-[2px_2px_0_#111111]">
-                I direct, it drafts
+              <span className="inline-block px-3 py-1 rounded-full border border-black/25 bg-white text-[10px] font-medium uppercase tracking-[0.04em] text-[#0c0c0c]">
+                Code Ownership
               </span>
               <h3 className="mt-3 text-base font-bold tracking-tight text-[#111111]">
-                Every decision is still mine.
+                Human review before shipping.
               </h3>
               <p className="mt-1 text-xs sm:text-sm text-[#525252] leading-relaxed">
-                AI drafts boilerplate. I set the architecture, UX hierarchy,
-                accessibility, and review every single line before it ships.
+                AI can draft boilerplate, but I own the component structure, CSS
+                consistency, and every line committed to the repo.
               </p>
             </div>
           </div>
@@ -537,7 +569,7 @@ const AiCanvas = () => {
           <div className="ai-canvas-card group rounded-2xl border border-black/10 bg-[#f5f4f0] p-6 flex flex-col justify-between">
             <div className="h-[130px] flex flex-col items-center justify-center">
               <div className="relative w-full max-w-[200px] flex flex-col items-center">
-                <span className="ai-float-badge self-end -rotate-3 px-3 py-1 rounded-full bg-[#a3e635] border border-[#111111] text-[11px] font-bold mb-2 shadow-sm transition-transform duration-300 group-hover:-translate-y-1">
+                <span className="ai-float-badge self-end -rotate-3 px-3 py-1 rounded-full bg-[#16a34a] border border-[#16a34a] text-white text-[11px] font-bold mb-2 shadow-sm transition-transform duration-300 group-hover:-translate-y-1">
                   ✓ crafted
                 </span>
                 <div className="w-full flex items-center justify-between">
@@ -551,15 +583,15 @@ const AiCanvas = () => {
               </div>
             </div>
             <div className="mt-5">
-              <span className="inline-block -rotate-2 px-3 py-1 rounded-full border-2 border-[#111111] bg-white text-[10px] font-bold shadow-[2px_2px_0_#111111]">
-                The bar doesn&apos;t move
+              <span className="inline-block px-3 py-1 rounded-full border border-black/25 bg-white text-[10px] font-medium uppercase tracking-[0.04em] text-[#0c0c0c]">
+                UI Standards
               </span>
               <h3 className="mt-3 text-base font-bold tracking-tight text-[#111111]">
-                If it looks AI-made, it doesn&apos;t ship.
+                Consistent quality standards.
               </h3>
               <p className="mt-1 text-xs sm:text-sm text-[#525252] leading-relaxed">
-                AI speeds up the build. It never lowers the standard for spacing,
-                typography, responsiveness, or motion polish.
+                Faster iteration never replaces clean spacing, readable typography,
+                responsive breakpoints, or cross-browser testing.
               </p>
             </div>
           </div>

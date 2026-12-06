@@ -23,63 +23,66 @@ const SCROLL_STEPS = [
       <>
         I&apos;m <span className="text-[#111111] font-semibold">Hasmat Patel</span>, a{" "}
         <span className="text-[#ff4d1c] font-semibold">
-          Senior Frontend Developer &amp; UI Designer
+          Senior Frontend Developer
         </span>{" "}
         in{" "}
         <span className="text-[#111111] font-semibold">
-          Ahmedabad, Gujarat, India
+          Ahmedabad, India
         </span>
-        , with <span className="text-[#111111] font-semibold">8.8+ years</span> building
-        fast, responsive web apps.
+        , with <span className="text-[#111111] font-semibold">8+ years</span> building
+        responsive websites and web apps.
       </>
     ),
   },
   {
-    index: "02 / HOW I DESIGN & BUILD",
-    headline: "Design-to-Code Precision",
+    index: "02 / DESIGN TO CODE",
+    headline: "Figma to Production",
     text: (
       <>
-        Turning <span className="text-[#111111] font-semibold">Figma &amp; Sketch</span>{" "}
-        designs into clean{" "}
-        <span className="text-[#111111] font-semibold">React.js, Next.js &amp; WordPress</span>{" "}
-        code, cutting frontend delivery time by{" "}
-        <span className="text-[#ff4d1c] font-semibold">40%</span>.
+        I convert <span className="text-[#111111] font-semibold">Figma &amp; Sketch</span>{" "}
+        designs into reusable{" "}
+        <span className="text-[#111111] font-semibold">React, Next.js &amp; WordPress</span>{" "}
+        components, keeping spacing, breakpoints, and UI states consistent.
       </>
     ),
   },
   {
-    index: "03 / AI-POWERED WORKFLOW",
-    headline: "AI-Accelerated Craft",
+    index: "03 / AI WORKFLOW",
+    headline: "AI-Assisted Development",
     text: (
       <>
-        Using{" "}
+        I use{" "}
         <span className="text-[#ff4d1c] font-semibold">
-          Google Antigravity, Claude, ChatGPT &amp; MCP
+          Claude, ChatGPT, Google Antigravity &amp; Figma MCP
         </span>{" "}
-        to link design specs with code, prototype faster, and ship clean UI.
+        to speed up boilerplate and prototyping while I handle architecture,
+        accessibility, and code review.
       </>
     ),
   },
   {
-    index: "04 / MOTION & PERFORMANCE",
-    headline: "60fps Interactions",
+    index: "04 / MOTION & SPEED",
+    headline: "Usable Interactions",
     text: (
       <>
-        Building smooth scroll interactions with{" "}
+        I use{" "}
         <span className="text-[#111111] font-semibold">GSAP, Framer Motion &amp; Lenis</span>{" "}
-        while tuning Core Web Vitals, accessibility, and technical SEO.
+        to add smooth transitions and scroll effects without hurting usability,
+        accessibility, or load times.
       </>
     ),
   },
   {
-    index: "05 / TRACK RECORD",
-    headline: "Proven Impact",
+    index: "05 / EXPERIENCE",
+    headline: "Agency & Product Teams",
     text: (
       <>
-        <span className="text-[#ff4d1c] font-semibold">100+ shipped projects</span> for{" "}
-        <span className="text-[#111111] font-semibold">50+ clients</span> across
-        Techuz, Nyusoft &amp; Citrusbug, turning complex requirements into fast,
-        usable websites.
+        <span className="text-[#ff4d1c] font-semibold">50+ websites</span> and web apps
+        built across{" "}
+        <span className="text-[#111111] font-semibold">
+          ManekTech, Techuz, Nyusoft &amp; Citrusbug
+        </span>
+        , from corporate WordPress builds to React dashboards.
       </>
     ),
   },
@@ -110,7 +113,7 @@ const AboutMe = () => {
       ScrollTrigger.create({
         trigger: pinEl,
         start: "top top",
-        end: "+=2000",
+        end: "+=1200",
         pin: true,
         scrub: true,
         anticipatePin: 1,
@@ -210,15 +213,21 @@ const AboutMe = () => {
           {/* Step Progress Indicator */}
           <div
             className="mt-6 flex items-center gap-2"
-            aria-label="About section scroll progress"
+            role="tablist"
+            aria-label="About section steps"
           >
             {SCROLL_STEPS.map((step, idx) => (
-              <span
+              <button
                 key={step.index}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
+                type="button"
+                role="tab"
+                aria-selected={idx === activeStep}
+                aria-label={`View ${step.index}`}
+                onClick={() => setActiveStep(idx)}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4d1c] ${
                   idx === activeStep
                     ? "w-7 bg-[#ff4d1c]"
-                    : "w-1.5 bg-black/15"
+                    : "w-2 bg-black/15 hover:bg-black/35"
                 }`}
               />
             ))}

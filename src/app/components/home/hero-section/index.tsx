@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { TechLogo } from "../../shared/tech-logo";
 import { RollingText } from "../../shared/rolling-text";
+import { HeroCanvas } from "./hero-canvas";
 
 const PILL_TAGS_TOP = [{ label: "UI/UX DESIGN", slideIndex: 0 }];
 const PILL_TAGS_BOTTOM = [
@@ -31,6 +32,8 @@ type TechItem = {
 const CORE_TECH_STACK: TechItem[] = [
   { name: "React.js", icon: "/images/home/education-skill/react-icon.svg" },
   { name: "Next.js", icon: "/images/home/education-skill/next-icon.svg" },
+  { name: "TypeScript" },
+  { name: "Astro" },
   { name: "Tailwind CSS", icon: "/images/home/education-skill/tailwind-icon.svg" },
   { name: "GSAP", slug: "gsap" },
   { name: "Framer Motion", icon: "/images/home/education-skill/framer-icon.svg" },
@@ -108,8 +111,10 @@ const HeroSection = () => {
       aria-label="Hero Banner"
       className="relative overflow-hidden bg-[#faf9f6] text-[#0c0c0c] pt-20 md:pt-24 min-h-dvh flex flex-col justify-between cv"
     >
+      <HeroCanvas />
+
       {/* Main Editorial Centerpiece */}
-      <div className="w-full px-5 md:px-8 flex-1 flex flex-col items-center justify-center py-8 md:py-10">
+      <div className="relative z-10 w-full px-5 md:px-8 flex-1 flex flex-col items-center justify-center py-8 md:py-10">
         <div className="w-full max-w-[1800px] mx-auto flex flex-col items-center text-center">
           {/* 3-Line Editorial Headline */}
           <h1 className="w-full flex flex-col items-center font-semibold tracking-[-0.045em] leading-[0.94] text-[#0c0c0c] text-[clamp(2.6rem,7.8vw,6.5rem)] select-none">
@@ -200,13 +205,13 @@ const HeroSection = () => {
           {/* 2-Line Centered Subtitle */}
           <div className="hero-reveal mt-7 md:mt-8 max-w-2xl mx-auto space-y-1">
             <p className="text-xs sm:text-sm md:text-[15px] font-medium text-[#181818] leading-snug">
-              Senior Frontend Developer &amp; UI Designer based in Ahmedabad, India.
+              Senior Frontend Developer based in Ahmedabad, India.
             </p>
             <p className="text-xs sm:text-sm md:text-[15px] font-medium text-[#181818] leading-snug">
               <span className="text-[#ff4d1c] font-semibold">
-                8.8+ years in UI/UX &amp; frontend
+                8+ years of experience
               </span>{" "}
-              — shipping React, Next.js, and WordPress sites 40% faster.
+              building responsive websites and web applications in React, Next.js, and WordPress.
             </p>
           </div>
 
@@ -233,7 +238,7 @@ const HeroSection = () => {
       </div>
 
       {/* Bottom Core Tech Stack Strip */}
-      <div className="hero-stack-reveal w-full bg-[#faf9f6] border-t border-black/10">
+      <div className="hero-stack-reveal relative z-10 w-full bg-[#faf9f6] border-t border-black/10">
         <div className="w-full max-w-[1800px] mx-auto px-5 md:px-8 py-4 md:py-5 flex items-center gap-6 md:gap-10">
           {/* Left Interactive Badge */}
           <button
