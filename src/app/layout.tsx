@@ -6,6 +6,7 @@ import Footer from "./components/layout/footer";
 import { SmoothScroll } from "./components/shared/smooth-scroll";
 import { PageLoader } from "./components/shared/page-loader";
 import { RouteTransition } from "./components/shared/route-transition";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const bricolageGrotesque = Bricolage_Grotesque({
   variable: "--font-geist-sans",
@@ -81,6 +82,7 @@ export default function RootLayout({
           <RouteTransition>{children}</RouteTransition>
         </main>
         <Footer/>
+        <SpeedInsights />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
