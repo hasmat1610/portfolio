@@ -1,108 +1,222 @@
+"use client";
+
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const PORTRAIT_EMOTIONS = [
+  { src: "/images/home/about-me/about-portrait.png", alt: "Hasmat Patel — focused" },
+  { src: "/images/home/about-me/about-portrait-smile.png", alt: "Hasmat Patel — smiling" },
+  { src: "/images/home/about-me/about-portrait-curious.png", alt: "Hasmat Patel — curious" },
+  { src: "/images/home/about-me/about-portrait-wink.png", alt: "Hasmat Patel — winking" },
+  { src: "/images/home/about-me/about-portrait-excited.png", alt: "Hasmat Patel — excited" },
+];
+
+const SCROLL_STEPS = [
+  {
+    index: "01 / WHO I AM",
+    headline: "Senior Frontend Developer",
+    text: (
+      <>
+        I&apos;m <span className="text-[#111111] font-semibold">Hasmat Patel</span> — a{" "}
+        <span className="text-[#ff4d1c] font-semibold">Senior Frontend Developer</span>{" "}
+        with <span className="text-[#111111] font-semibold">8.8+ years</span> crafting
+        fast, responsive, pixel-perfect web applications.
+      </>
+    ),
+  },
+  {
+    index: "02 / HOW I DESIGN & BUILD",
+    headline: "Design-to-Code Precision",
+    text: (
+      <>
+        Translating <span className="text-[#111111] font-semibold">Figma &amp; Sketch</span>{" "}
+        systems into scalable{" "}
+        <span className="text-[#111111] font-semibold">React.js, Next.js &amp; WordPress</span>{" "}
+        architectures—cutting frontend delivery time by{" "}
+        <span className="text-[#ff4d1c] font-semibold">40%</span>.
+      </>
+    ),
+  },
+  {
+    index: "03 / AI-POWERED WORKFLOW",
+    headline: "AI-Accelerated Craft",
+    text: (
+      <>
+        Leveraging{" "}
+        <span className="text-[#ff4d1c] font-semibold">
+          Claude Code, Antigravity IDE, ChatGPT, Lovable.dev &amp; Cursor
+        </span>{" "}
+        to rapidly prototype UI, automate repetitive markup, and ship cleaner
+        production code faster.
+      </>
+    ),
+  },
+  {
+    index: "04 / MOTION & PERFORMANCE",
+    headline: "60fps Interactions",
+    text: (
+      <>
+        Engineering fluid scroll &amp; micro-interactions with{" "}
+        <span className="text-[#111111] font-semibold">GSAP, Framer Motion &amp; Lenis</span>
+        , paired with Core Web Vitals, accessibility, and SEO optimization.
+      </>
+    ),
+  },
+  {
+    index: "05 / TRACK RECORD",
+    headline: "Proven Impact",
+    text: (
+      <>
+        <span className="text-[#ff4d1c] font-semibold">100+ shipped projects</span> for{" "}
+        <span className="text-[#111111] font-semibold">50+ happy clients</span> across
+        Techuz, Nyusoft &amp; Citrusbug—turning complex ideas into intuitive digital
+        products.
+      </>
+    ),
+  },
+];
 
 const AboutMe = () => {
+  const [activeEmotion, setActiveEmotion] = useState(0);
+  const [activeStep, setActiveStep] = useState(0);
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const stepContentRef = useRef<HTMLDivElement>(null);
+
+  // Infinite 5-emotion portrait loop
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveEmotion((prev) => (prev + 1) % PORTRAIT_EMOTIONS.length);
+    }, 1800);
+    return () => clearInterval(interval);
+  }, []);
+
+  // GSAP ScrollTrigger sticky pin + scroll-driven step progression
+  useEffect(() => {
+    const pinEl = pinRef.current;
+    if (!pinEl) return;
+
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: pinEl,
+        start: "top top",
+        end: "+=2000",
+        pin: true,
+        scrub: true,
+        anticipatePin: 1,
+        onUpdate: (self) => {
+          const nextStep = Math.min(
+            SCROLL_STEPS.length - 1,
+            Math.floor(self.progress * SCROLL_STEPS.length)
+          );
+          setActiveStep((prev) => (prev !== nextStep ? nextStep : prev));
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  // Animate step content when activeStep changes
+  useEffect(() => {
+    if (!stepContentRef.current) return;
+    gsap.fromTo(
+      stepContentRef.current,
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
+    );
+  }, [activeStep]);
+
+  const current = SCROLL_STEPS[activeStep];
+
   return (
-    <section id="about" className="about-me-section cv">
-      <div className="relative bg-softGray py-10 md:py-20">
-        <div className="relative z-10">
-          <div className="container">
-            <div className="flex items-center justify-between gap-2 border-b border-black/25 pb-7">
-              <h2>About Me</h2>
-              <p className="text-base md:text-xl text-blue-500">( 01 )</p>
-            </div>
+    <section
+      ref={sectionRef}
+      id="about"
+      className="about-me-section bg-white text-[#1f1f1f] border-t border-black/10"
+    >
+      <div
+        ref={pinRef}
+        className="relative overflow-hidden w-full min-h-dvh px-5 md:px-8 flex flex-col items-center justify-center py-14 md:py-20"
+      >
+        {/* Subtle 2% Opacity Watermark Name Flanking Portrait (Equal Left/Right Spacing) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none hidden md:grid grid-cols-2 items-center gap-[230px] lg:gap-[260px] w-full max-w-6xl px-4 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+        >
+          <span className="text-right text-[clamp(4rem,9.5vw,8rem)] font-bold tracking-[-0.05em] leading-none text-[#111111] opacity-[0.02]">
+            Hasmat
+          </span>
+          <span className="text-left text-[clamp(4rem,9.5vw,8rem)] font-bold tracking-[-0.05em] leading-none text-[#111111] opacity-[0.02]">
+            Patel
+          </span>
+        </div>
 
-            <div className="pt-4 lg:pt-10 xl:pt-12 flex max-lg:flex-wrap gap-2 lg:gap-10 items-center justify-between">
-              <div className="w-[400px] h-[440px] flex md:hidden lg:flex max-w-full max-md:h-full">
-                <Image
-                  src="/images/home/about-me/about-banner-img.svg"
-                  alt="about banner"
-                  width={400}
-                  height={440}
-                  className="w-full h-full"
-                />
-              </div>
+        <div className="relative z-10 w-full max-w-3xl mx-auto flex flex-col items-center text-center">
+          {/* Centered Two-Tone Headline */}
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.04em] leading-[1.05]">
+            <span className="block text-[#111111]">That&apos;s me.</span>
+            <span className="block text-[#999999]">Here&apos;s how I work.</span>
+          </h2>
 
-              <div className="w-full lg:max-w-3xl flex-1">
-                <div className="w-full text-justify text-base xl:text-lg text-black">
-                  <p>
-                    <strong> Results-driven Senior Frontend Developer</strong>{" "}
-                    with 7.5+ years of experience designing and developing
-                    responsive, high-performance web applications. Expert in{" "}
-                    <strong>
-                      HTML, CSS, Bootstrap, and modern JavaScript frameworks
-                    </strong>
-                    , with strong UI/UX design skills using{" "}
-                    <strong>Figma</strong> and <strong>Sketch</strong>. Skilled
-                    in building{" "}
-                    <strong>
-                      pixel-perfect, scalable, and cross-device compatible
-                      designs
-                    </strong>
-                    , with a focus on <strong>performance optimization</strong>{" "}
-                    and maintainable code.
-                  </p>
-                  <p className="pt-3">
-                    Known for{" "}
-                    <strong>
-                      {" "}
-                      attention to detail, problem-solving, and translating
-                      complex requirements
-                    </strong>{" "}
-                    into seamless user experiences. Experienced in collaborating
-                    with <strong>
-                      developers, QA teams, and stakeholders
-                    </strong>{" "}
-                    to deliver high-quality projects on time.
-                  </p>
-                  <p className="pt-3">
-                    Currently seeking to leverage{" "}
-                    <strong>
-                      frontend development expertise, UI/UX design proficiency,
-                      and performance optimization skills
-                    </strong>{" "}
-                    to contribute to innovative projects and drive business
-                    growth.{" "}
-                  </p>
-                </div>
+          {/* Centered Stipple Portrait — Infinite 5-Emotion Loop */}
+          <div
+            className="mt-8 md:mt-10 relative w-[160px] h-[188px] sm:w-[180px] sm:h-[210px] flex items-center justify-center overflow-hidden animate-portrait-float motion-reduce:animate-none transition-transform duration-500 ease-out hover:scale-[1.03]"
+            style={{
+              maskImage:
+                "linear-gradient(to bottom, black 78%, transparent 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, black 78%, transparent 100%)",
+            }}
+          >
+            {PORTRAIT_EMOTIONS.map((item, idx) => (
+              <Image
+                key={item.src}
+                src={item.src}
+                alt={item.alt}
+                fill
+                sizes="(max-width: 640px) 160px, 180px"
+                priority={idx === 0}
+                className={`object-contain mix-blend-multiply transition-opacity duration-500 ease-in-out ${
+                  idx === activeEmotion ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            ))}
+          </div>
 
-                <div className="grid grid-cols-2 lg:grid-cols-3 py-6 xl:py-8 gap-3 xl:gap-5 border-b border-mistGray">
-                  {[
-                    { count: "7.5+", label: "Years of experience" },
-                    { count: "50+", label: "Happy Clients" },
-                    { count: "100+", label: "Project Completed" },
-                  ].map((item, i) => (
-                    <div key={i}>
-                      <h3>{item.count}</h3>
-                      <p className="text-xs lg:text-base xl:text-lg text-black">
-                        {item.label}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+          {/* Scroll-Driven Dynamic Info */}
+          <div
+            ref={stepContentRef}
+            className="mt-6 md:mt-8 min-h-[115px] flex flex-col items-center justify-start"
+          >
+            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#ff4d1c]">
+              {current.index}
+            </span>
+            <p className="mt-2 max-w-xl text-base sm:text-lg font-medium text-[#525252] leading-relaxed">
+              {current.text}
+            </p>
+          </div>
 
-                <div className="pt-6 xl:pt-8 flex flex-col sm:flex-row items-center gap-4">
-                  <div className="flex items-center gap-3.5">
-                    <Image
-                      src="/images/icon/lang-icon.svg"
-                      alt="lang-icon"
-                      width={30}
-                      height={30}
-                    />
-                    <p className="text-base xl:text-xl text-black">Language</p>
-                  </div>
-                  <div className="flex flex-wrap justify-center items-center gap-2.5">
-                    {["English", "Hindi", "Gujarati"].map((lang) => (
-                      <p
-                        key={lang}
-                        className="bg-white py-2 xl:py-3 px-5 w-fit rounded-full text-sm md:text-base xl:text-xl"
-                      >
-                        {lang}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
+          {/* Step Progress Indicator */}
+          <div
+            className="mt-6 flex items-center gap-2"
+            aria-label="About section scroll progress"
+          >
+            {SCROLL_STEPS.map((step, idx) => (
+              <span
+                key={step.index}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  idx === activeStep
+                    ? "w-7 bg-[#ff4d1c]"
+                    : "w-1.5 bg-black/15"
+                }`}
+              />
+            ))}
           </div>
         </div>
       </div>

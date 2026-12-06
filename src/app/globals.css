@@ -11,6 +11,10 @@
     margin: 0;
     padding: 0;
     height: 100%;
+    background-color: #ffffff;
+    color: #111111;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
@@ -108,6 +112,37 @@
   .hero-subtitle-gradient {
     background: linear-gradient(180deg, #777, #333);
     transition: box-shadow .45s cubic-bezier(.6, .6, 0, 1);
+  }
+
+  .animate-hero-marquee {
+    animation: hero-marquee 65s linear infinite;
+  }
+
+  .animate-hero-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  .animate-portrait-float {
+    animation: portrait-float 6s ease-in-out infinite;
+  }
+}
+
+@keyframes hero-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes portrait-float {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.015);
   }
 }
 
