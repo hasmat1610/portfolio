@@ -52,10 +52,10 @@ const HeroSection = () => {
   const [isReelPaused, setIsReelPaused] = useState(false);
 
   useEffect(() => {
-    if (isReelPaused) return;
+    if (isReelPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const interval = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % PORTFOLIO_REEL_IMAGES.length);
-    }, 1400);
+    }, 400);
     return () => clearInterval(interval);
   }, [isReelPaused]);
 
@@ -173,20 +173,22 @@ const HeroSection = () => {
                 {PORTFOLIO_REEL_IMAGES.map((item, idx) => {
                   const isActive = idx === activeSlide;
                   return (
-                    <ImageWithLoader
+                    <div
                       key={item.src}
-                      src={item.src}
-                      alt={item.alt}
-                      fallbackLabel={item.title}
-                      fill
-                      sizes="(max-width: 640px) 72px, (max-width: 768px) 155px, 224px"
-                      priority={idx === 0}
-                      className={`object-cover transition-all duration-500 ease-out ${
-                        isActive
-                          ? "opacity-100 scale-105"
-                          : "opacity-0 scale-100"
+                      className={`absolute inset-0 transition-opacity duration-250 ease-out ${
+                        isActive ? "opacity-100" : "opacity-0"
                       }`}
-                    />
+                    >
+                      <ImageWithLoader
+                        src={item.src}
+                        alt={item.alt}
+                        fallbackLabel={item.title}
+                        fill
+                        sizes="(max-width: 640px) 72px, (max-width: 768px) 155px, 224px"
+                        priority={idx === 0}
+                        className="object-cover"
+                      />
+                    </div>
                   );
                 })}
                 <span className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover/reel:opacity-100 transition-opacity duration-200 flex items-end justify-between px-2.5 pb-1.5">

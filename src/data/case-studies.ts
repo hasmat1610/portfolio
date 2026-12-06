@@ -60,7 +60,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
         id: "collegeease-hero",
         label: "01 · Hero Dashboard Mockup",
         aspect: "16/9",
-        image: "/images/work/showcase/collegeease.webp",
+        image: "/images/case-studies/collegeease-live-desktop.png",
         prompt:
           "Minimal editorial product photography of a sleek MacBook Pro on a warm travertine stone desk displaying a clean college admissions analytics dashboard UI with crisp white cards, blue and orange accent charts, soft natural window shadows, architectural studio lighting, 8k",
       },
@@ -69,7 +69,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
           id: "collegeease-components",
           label: "02 · Component System & States",
           aspect: "4/3",
-          image: "/images/work/collegeease.webp",
+          image: "/images/case-studies/collegeease-live-form-detail.png",
           prompt:
             "Clean flat-lay UI design system presentation on warm off-white #faf9f6 background showing modular student application status cards, essay tracker rows, and progress steps with sharp minimalist typography and subtle orange accents, high-resolution UI showcase",
         },
@@ -77,7 +77,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
           id: "collegeease-mobile",
           label: "03 · Responsive Mobile Views",
           aspect: "4/3",
-          image: "/images/work/showcase/divorcex-card.png",
+          image: "/images/case-studies/collegeease-live-illustration-detail.png",
           prompt:
             "Minimalist studio shot of two matte black smartphones resting on concrete surface showing responsive college counseling mobile dashboard screens, clean deadline calendar and checklist UI, soft directional daylight, editorial tech photography",
         },
@@ -86,7 +86,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
         id: "collegeease-showcase",
         label: "04 · Full Workflow & Lottie States",
         aspect: "16/10",
-        image: "/images/work/showcase/collegeease.webp",
+        image: "/images/case-studies/collegeease-live-tablet.png",
         prompt:
           "Wide editorial presentation of multiple web application screens floating in clean isometric grid on neutral stone background, showing student onboarding, school shortlisting, and counselor review views, ultra-crisp UI mockup",
       },
