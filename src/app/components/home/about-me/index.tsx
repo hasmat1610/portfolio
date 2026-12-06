@@ -2,127 +2,119 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { PortraitParticles } from "./portrait-particles";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PORTRAIT_EMOTIONS = [
-  { src: "/images/home/about-me/about-portrait.png", alt: "Hasmat Patel — focused" },
-  { src: "/images/home/about-me/about-portrait-smile.png", alt: "Hasmat Patel — smiling" },
-  { src: "/images/home/about-me/about-portrait-curious.png", alt: "Hasmat Patel — curious" },
-  { src: "/images/home/about-me/about-portrait-wink.png", alt: "Hasmat Patel — winking" },
-  { src: "/images/home/about-me/about-portrait-excited.png", alt: "Hasmat Patel — excited" },
-];
-
-const SCROLL_STEPS = [
+const JOURNEY_STEPS = [
   {
-    index: "01 / WHO I AM",
-    headline: "Senior Frontend Developer",
+    tabLabel: "01 · Craft First",
+    portrait: "/images/home/about-me/about-portrait-smile.png",
+    alt: "Hasmat Patel smiling",
     text: (
       <>
-        I&apos;m <span className="text-[#111111] font-semibold">Hasmat Patel</span>, a{" "}
-        <span className="text-[#ff4d1c] font-semibold">
-          Senior Frontend Developer
-        </span>{" "}
-        in{" "}
+        I started in 2018 hand-coding responsive layouts from scratch—no bloated
+        templates, no shortcuts. That obsession with{" "}
         <span className="text-[#111111] font-semibold">
-          Ahmedabad, India
-        </span>
-        , with <span className="text-[#111111] font-semibold">8+ years</span> building
-        responsive websites and web apps.
-      </>
-    ),
-  },
-  {
-    index: "02 / DESIGN TO CODE",
-    headline: "Figma to Production",
-    text: (
-      <>
-        I convert <span className="text-[#111111] font-semibold">Figma &amp; Sketch</span>{" "}
-        designs into reusable{" "}
-        <span className="text-[#111111] font-semibold">React, Next.js &amp; WordPress</span>{" "}
-        components, keeping spacing, breakpoints, and UI states consistent.
-      </>
-    ),
-  },
-  {
-    index: "03 / AI WORKFLOW",
-    headline: "AI-Assisted Development",
-    text: (
-      <>
-        I use{" "}
-        <span className="text-[#ff4d1c] font-semibold">
-          Claude, ChatGPT, Google Antigravity &amp; Figma MCP
+          semantic HTML, clean CSS, and pixel accuracy
         </span>{" "}
-        to speed up boilerplate and prototyping while I handle architecture,
-        accessibility, and code review.
+        still shapes every interface I ship today.
       </>
     ),
   },
   {
-    index: "04 / MOTION & SPEED",
-    headline: "Usable Interactions",
+    tabLabel: "02 · WordPress",
+    portrait: "/images/home/about-me/about-portrait-curious.png",
+    alt: "Hasmat Patel curious expression",
     text: (
       <>
-        I use{" "}
-        <span className="text-[#111111] font-semibold">GSAP, Framer Motion &amp; Lenis</span>{" "}
-        to add smooth transitions and scroll effects without hurting usability,
-        accessibility, or load times.
-      </>
-    ),
-  },
-  {
-    index: "05 / EXPERIENCE",
-    headline: "Agency & Product Teams",
-    text: (
-      <>
-        <span className="text-[#ff4d1c] font-semibold">50+ websites</span> and web apps
-        built across{" "}
+        I build{" "}
         <span className="text-[#111111] font-semibold">
-          ManekTech, Techuz, Nyusoft &amp; Citrusbug
-        </span>
-        , from corporate WordPress builds to React dashboards.
+          custom WordPress themes, Gutenberg blocks, and ACF Pro
+        </span>{" "}
+        systems that clients can actually manage—fast, SEO-clean, and engineered
+        without heavy plugin bloat.
       </>
     ),
   },
-];
+  {
+    tabLabel: "03 · React & Next.js",
+    portrait: "/images/home/about-me/about-portrait-excited.png",
+    alt: "Hasmat Patel excited expression",
+    text: (
+      <>
+        In{" "}
+        <span className="text-[#111111] font-semibold">
+          React.js, Next.js, and TypeScript
+        </span>
+        , I turn complex SaaS workflows into calm, intuitive interfaces—built on
+        modular components and{" "}
+        <span className="text-[#d9380b] font-semibold">90+ PageSpeed</span>{" "}
+        performance.
+      </>
+    ),
+  },
+  {
+    tabLabel: "04 · Delivery",
+    portrait: "/images/home/about-me/about-portrait-wink.png",
+    alt: "Hasmat Patel winking",
+    text: (
+      <>
+        I pair{" "}
+        <span className="text-[#111111] font-semibold">
+          Figma MCP, Claude Code, and Antigravity IDE
+        </span>{" "}
+        with strict coding rules to cut handoff time to{" "}
+        <span className="text-[#d9380b] font-semibold">1–2 days</span>—while I
+        personally own every layout detail, WCAG 2.2 check, and line of code.
+      </>
+    ),
+  },
+] as const;
 
 const AboutMe = () => {
-  const [activeEmotion, setActiveEmotion] = useState(0);
   const [activeStep, setActiveStep] = useState(0);
-
   const sectionRef = useRef<HTMLElement>(null);
-  const pinRef = useRef<HTMLDivElement>(null);
   const stepContentRef = useRef<HTMLDivElement>(null);
 
-  // Infinite 5-emotion portrait loop
+  // Entrance reveal + sticky scroll-driven tab & face reaction switching
   useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveEmotion((prev) => (prev + 1) % PORTRAIT_EMOTIONS.length);
-    }, 1800);
-    return () => clearInterval(interval);
-  }, []);
-
-  // GSAP ScrollTrigger sticky pin + scroll-driven step progression
-  useEffect(() => {
-    const pinEl = pinRef.current;
-    if (!pinEl) return;
+    const el = sectionRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".about-reveal",
+        { y: 22, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 80%",
+            once: true,
+          },
+        }
+      );
+
       ScrollTrigger.create({
-        trigger: pinEl,
+        trigger: el,
         start: "top top",
-        end: "+=1200",
+        end: "+=140%",
         pin: true,
-        scrub: true,
         anticipatePin: 1,
         onUpdate: (self) => {
-          const nextStep = Math.min(
-            SCROLL_STEPS.length - 1,
-            Math.floor(self.progress * SCROLL_STEPS.length)
+          const next = Math.min(
+            JOURNEY_STEPS.length - 1,
+            Math.floor(self.progress * JOURNEY_STEPS.length)
           );
-          setActiveStep((prev) => (prev !== nextStep ? nextStep : prev));
+          setActiveStep((prev) => (prev === next ? prev : next));
         },
       });
     }, sectionRef);
@@ -130,108 +122,101 @@ const AboutMe = () => {
     return () => ctx.revert();
   }, []);
 
-  // Animate step content when activeStep changes
+  // Subtle transition when switching journey steps
   useEffect(() => {
     if (!stepContentRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     gsap.fromTo(
       stepContentRef.current,
-      { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", clearProps: "transform" }
     );
   }, [activeStep]);
 
-  const current = SCROLL_STEPS[activeStep];
+  const current = JOURNEY_STEPS[activeStep];
 
   return (
     <section
       ref={sectionRef}
       id="about"
-      className="about-me-section bg-white text-[#1f1f1f] border-t border-black/10"
+      aria-labelledby="about-heading"
+      className="relative overflow-hidden bg-white text-[#1f1f1f] border-t border-black/10 min-h-[100svh] flex flex-col justify-center pt-24 pb-10 md:pt-28 md:pb-12"
     >
+      {/* Subtle 2% Opacity Watermark Name Flanking Portrait */}
       <div
-        ref={pinRef}
-        className="relative overflow-hidden w-full min-h-dvh px-5 md:px-8 flex flex-col items-center justify-center py-14 md:py-20"
+        aria-hidden="true"
+        className="pointer-events-none select-none hidden md:grid grid-cols-2 items-center gap-[230px] lg:gap-[260px] w-full max-w-[1800px] px-4 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
       >
-        {/* Subtle 2% Opacity Watermark Name Flanking Portrait (Equal Left/Right Spacing) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none select-none hidden md:grid grid-cols-2 items-center gap-[230px] lg:gap-[260px] w-full max-w-[1800px] px-4 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+        <span className="text-right text-[clamp(4rem,9.5vw,8rem)] font-bold tracking-[-0.05em] leading-none text-[#111111] opacity-[0.02]">
+          Hasmat
+        </span>
+        <span className="text-left text-[clamp(4rem,9.5vw,8rem)] font-bold tracking-[-0.05em] leading-none text-[#111111] opacity-[0.02]">
+          Patel
+        </span>
+      </div>
+
+      <div className="relative z-10 w-full max-w-3xl mx-auto px-5 md:px-8 flex flex-col items-center text-center">
+        {/* Centered Two-Tone Headline */}
+        <h2
+          id="about-heading"
+          className="about-reveal text-3xl sm:text-5xl md:text-[52px] font-bold tracking-[-0.04em] leading-[1.05]"
         >
-          <span className="text-right text-[clamp(4rem,9.5vw,8rem)] font-bold tracking-[-0.05em] leading-none text-[#111111] opacity-[0.02]">
-            Hasmat
-          </span>
-          <span className="text-left text-[clamp(4rem,9.5vw,8rem)] font-bold tracking-[-0.05em] leading-none text-[#111111] opacity-[0.02]">
-            Patel
-          </span>
+          <span className="block text-[#111111]">Senior Frontend Developer.</span>
+          <span className="block text-[#737373]">8+ years building for the web.</span>
+        </h2>
+
+        {/* Centered Three.js Particle Stipple Portrait */}
+        <div
+          className="about-reveal mt-5 md:mt-6 relative w-[155px] h-[182px] sm:w-[180px] sm:h-[210px] bg-white flex items-center justify-center overflow-hidden"
+          style={{
+            maskImage: "linear-gradient(to bottom, black 78%, transparent 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, black 78%, transparent 100%)",
+          }}
+        >
+          <PortraitParticles
+            portraits={JOURNEY_STEPS.map((s) => ({ src: s.portrait, alt: s.alt }))}
+            activeStep={activeStep}
+          />
         </div>
 
-        <div className="relative z-10 w-full max-w-3xl mx-auto flex flex-col items-center text-center">
-          {/* Centered Two-Tone Headline */}
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.04em] leading-[1.05]">
-            <span className="block text-[#111111]">That&apos;s me.</span>
-            <span className="block text-[#999999]">Here&apos;s how I work.</span>
-          </h2>
-
-          {/* Centered Stipple Portrait — Infinite 5-Emotion Loop */}
-          <div
-            className="mt-8 md:mt-10 relative w-[160px] h-[188px] sm:w-[180px] sm:h-[210px] flex items-center justify-center overflow-hidden animate-portrait-float motion-reduce:animate-none transition-transform duration-500 ease-out hover:scale-[1.03]"
-            style={{
-              maskImage:
-                "linear-gradient(to bottom, black 78%, transparent 100%)",
-              WebkitMaskImage:
-                "linear-gradient(to bottom, black 78%, transparent 100%)",
-            }}
-          >
-            {PORTRAIT_EMOTIONS.map((item, idx) => (
-              <Image
-                key={item.src}
-                src={item.src}
-                alt={item.alt}
-                fill
-                sizes="(max-width: 640px) 160px, 180px"
-                priority={idx === 0}
-                className={`object-contain mix-blend-multiply transition-opacity duration-500 ease-in-out ${
-                  idx === activeEmotion ? "opacity-100" : "opacity-0"
-                }`}
-              />
-            ))}
-          </div>
-
-          {/* Scroll-Driven Dynamic Info */}
-          <div
-            ref={stepContentRef}
-            className="mt-6 md:mt-8 min-h-[115px] flex flex-col items-center justify-start"
-          >
-            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#ff4d1c]">
-              {current.index}
-            </span>
-            <p className="mt-2 max-w-xl text-base sm:text-lg font-medium text-[#525252] leading-relaxed">
-              {current.text}
-            </p>
-          </div>
-
-          {/* Step Progress Indicator */}
-          <div
-            className="mt-6 flex items-center gap-2"
-            role="tablist"
-            aria-label="About section steps"
-          >
-            {SCROLL_STEPS.map((step, idx) => (
+        {/* Interactive Journey Step Tabs */}
+        <div
+          className="about-reveal mt-5 flex flex-wrap items-center justify-center gap-2"
+          role="tablist"
+          aria-label="Career journey and approach"
+        >
+          {JOURNEY_STEPS.map((step, idx) => {
+            const isActive = idx === activeStep;
+            return (
               <button
-                key={step.index}
+                key={step.tabLabel}
                 type="button"
                 role="tab"
-                aria-selected={idx === activeStep}
-                aria-label={`View ${step.index}`}
+                aria-selected={isActive}
                 onClick={() => setActiveStep(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4d1c] ${
-                  idx === activeStep
-                    ? "w-7 bg-[#ff4d1c]"
-                    : "w-2 bg-black/15 hover:bg-black/35"
+                className={`px-3 py-1.5 rounded-none text-xs font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4d1c] ${
+                  isActive
+                    ? "bg-[#0c0c0c] text-white"
+                    : "bg-[#f2f1ed] text-[#0c0c0c]/75 hover:text-[#0c0c0c] hover:bg-[#e7e5df]"
                 }`}
-              />
-            ))}
-          </div>
+              >
+                {step.tabLabel}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Dynamic Journey Copy */}
+        <div
+          ref={stepContentRef}
+          role="tabpanel"
+          className="mt-4 min-h-[84px] flex flex-col items-center justify-start"
+        >
+          <p className="max-w-xl text-base sm:text-lg font-medium text-[#525252] leading-relaxed">
+            {current.text}
+          </p>
         </div>
       </div>
     </section>

@@ -4,6 +4,8 @@ import "./globals.css";
 import Header from "./components/layout/header";
 import Footer from "./components/layout/footer";
 import { SmoothScroll } from "./components/shared/smooth-scroll";
+import { PageLoader } from "./components/shared/page-loader";
+import { RouteTransition } from "./components/shared/route-transition";
 
 const bricolageGrotesque = Bricolage_Grotesque({
   variable: "--font-geist-sans",
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
       "Senior Frontend Developer based in Ahmedabad, India. 8+ years building responsive web applications in React, Next.js, and WordPress.",
     images: [
       {
-        url: "/images/work/showcase/insyd.jpg",
+        url: "/images/work/showcase/insyd.webp",
         width: 1200,
         height: 675,
         alt: "Hasmat Patel — Senior Frontend Developer & UI Designer",
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
     title: "Hasmat Patel | Senior Frontend Developer",
     description:
       "Senior Frontend Developer based in Ahmedabad, India. 8+ years building responsive web applications in React, Next.js, and WordPress.",
-    images: ["/images/work/showcase/insyd.jpg"],
+    images: ["/images/work/showcase/insyd.webp"],
   },
   keywords: [
     "Hasmat Patel",
@@ -72,10 +74,11 @@ export default function RootLayout({
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:bg-black focus:text-white focus:px-4 focus:py-2 focus:rounded">
           Skip to main content
         </a>
+        <PageLoader />
         <SmoothScroll />
         <Header />
         <main id="main-content" role="main">
-          {children}
+          <RouteTransition>{children}</RouteTransition>
         </main>
         <Footer/>
         <script

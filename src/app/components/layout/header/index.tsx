@@ -1,14 +1,17 @@
 "use client";
 
 import gsap from "gsap";
+import { usePathname, useRouter } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { RollingText } from "../../shared/rolling-text";
 
 const Header = () => {
   const headerRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+  const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [headerHeight, setHeaderHeight] = useState(0);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [isOverDark, setIsOverDark] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
 
   const menuItems = [
@@ -28,7 +31,14 @@ const Header = () => {
     };
 
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24);
+      const midHeaderY = (headerEl?.offsetHeight ?? 68) / 2;
+      const processEl = document.getElementById("process");
+      if (processEl) {
+        const rect = processEl.getBoundingClientRect();
+        setIsOverDark(rect.top <= midHeaderY && rect.bottom >= midHeaderY);
+      } else {
+        setIsOverDark(false);
+      }
 
       const scrollPos = window.scrollY + (headerEl?.offsetHeight ?? 72) + 120;
       const ids = ["works", "about", "experience", "education", "contact"];
@@ -101,10 +111,16 @@ const Header = () => {
         element.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: y, behavior: "smooth" });
       window.history.pushState(null, "", window.location.pathname);
+    } else {
+      router.push(`/#${id}`);
     }
   };
 
   const scrollToTop = () => {
+    if (pathname !== "/") {
+      router.push("/");
+      return;
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
     window.history.pushState(null, "", window.location.pathname);
   };
@@ -113,11 +129,7 @@ const Header = () => {
     <header
       id="header"
       ref={headerRef}
-      className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 ${
-        isScrolled
-          ? "bg-[#faf9f6]/85 backdrop-blur-md border-b border-black/5 shadow-[0_4px_20px_-12px_rgba(0,0,0,0.1)]"
-          : "bg-transparent border-b border-transparent"
-      }`}
+      className="fixed top-0 left-0 w-full z-40 bg-transparent transition-colors duration-300"
       role="banner"
     >
       <div className="py-3.5 md:py-4 px-5 md:px-8 relative">
@@ -128,28 +140,55 @@ const Header = () => {
             onClick={scrollToTop}
             className="header-reveal inline-flex items-center gap-2 cursor-pointer focus:outline-none"
           >
-            <span className="inline-flex items-center justify-center w-6 h-6 rounded-[4px] bg-[#ff4d1c] text-white shrink-0">
+            <span className="inline-flex items-center justify-center w-6 h-6 shrink-0 text-[#ff4d1c]">
               <svg
-                width="14"
-                height="14"
-                viewBox="0 0 14 14"
+                width="24"
+                height="24"
+                viewBox="0 0 23 23"
                 fill="none"
                 aria-hidden="true"
               >
-                <path
-                  d="M3.5 10.5L10.5 3.5M10.5 3.5H4.5M10.5 3.5V9.5"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
+                {/* Left stem */}
+                <rect x="0" y="0" width="3" height="3" fill="currentColor" opacity="0.9" />
+                <rect x="4" y="0" width="3" height="3" fill="currentColor" opacity="0.45" />
+                <rect x="0" y="4" width="3" height="3" fill="currentColor" opacity="0.65" />
+                <rect x="4" y="4" width="3" height="3" fill="currentColor" opacity="0.9" />
+                <rect x="0" y="8" width="3" height="3" fill="currentColor" opacity="0.9" />
+                <rect x="4" y="8" width="3" height="3" fill="currentColor" opacity="0.55" />
+                <rect x="0" y="12" width="3" height="3" fill="currentColor" opacity="0.75" />
+                <rect x="4" y="12" width="3" height="3" fill="currentColor" opacity="0.9" />
+                <rect x="0" y="16" width="3" height="3" fill="currentColor" opacity="0.9" />
+                <rect x="4" y="16" width="3" height="3" fill="currentColor" opacity="0.45" />
+                <rect x="0" y="20" width="3" height="3" fill="currentColor" opacity="0.85" />
+                <rect x="4" y="20" width="3" height="3" fill="currentColor" opacity="0.6" />
+
+                {/* Crossbar */}
+                <rect x="8" y="8" width="3" height="3" fill="currentColor" opacity="0.85" />
+                <rect x="12" y="8" width="3" height="3" fill="currentColor" opacity="0.5" />
+                <rect x="8" y="12" width="3" height="3" fill="currentColor" opacity="0.55" />
+                <rect x="12" y="12" width="3" height="3" fill="currentColor" opacity="0.9" />
+
+                {/* Right stem */}
+                <rect x="16" y="0" width="3" height="3" fill="currentColor" opacity="0.5" />
+                <rect x="20" y="0" width="3" height="3" fill="currentColor" opacity="0.9" />
+                <rect x="16" y="4" width="3" height="3" fill="currentColor" opacity="0.9" />
+                <rect x="20" y="4" width="3" height="3" fill="currentColor" opacity="0.6" />
+                <rect x="16" y="8" width="3" height="3" fill="currentColor" opacity="0.6" />
+                <rect x="20" y="8" width="3" height="3" fill="currentColor" opacity="0.9" />
+                <rect x="16" y="12" width="3" height="3" fill="currentColor" opacity="0.9" />
+                <rect x="20" y="12" width="3" height="3" fill="currentColor" opacity="0.45" />
+                <rect x="16" y="16" width="3" height="3" fill="currentColor" opacity="0.5" />
+                <rect x="20" y="16" width="3" height="3" fill="currentColor" opacity="0.9" />
+                <rect x="16" y="20" width="3" height="3" fill="currentColor" opacity="0.85" />
+                <rect x="20" y="20" width="3" height="3" fill="currentColor" opacity="0.7" />
               </svg>
             </span>
-            <span className="text-xl font-bold tracking-tight text-[#0c0c0c] leading-none">
+            <span
+              className={`text-xl font-bold tracking-tight leading-none transition-colors duration-300 ${
+                isOverDark ? "text-white" : "text-[#0c0c0c]"
+              }`}
+            >
               Hasmat Patel
-              <sup className="text-[10px] font-medium ml-0.5 text-[#0c0c0c]/70">
-                ®
-              </sup>
             </span>
           </button>
 
@@ -165,8 +204,12 @@ const Header = () => {
                       onClick={() => scrollToSection(item.id)}
                       className={`relative text-sm font-medium cursor-pointer transition-colors focus:outline-none ${
                         isActive
-                          ? "text-[#ff4d1c] font-semibold"
-                          : "text-[#0c0c0c]/80 hover:text-[#0c0c0c]"
+                          ? isOverDark
+                            ? "text-[#ff4d1c] font-semibold"
+                            : "text-[#d9380b] font-semibold"
+                          : isOverDark
+                            ? "text-white/85 hover:text-white"
+                            : "text-[#0c0c0c]/80 hover:text-[#0c0c0c]"
                       }`}
                     >
                       {item.label}
@@ -190,7 +233,7 @@ const Header = () => {
               download
               target="_blank"
               rel="noopener noreferrer"
-              className="group hidden sm:inline-flex items-center gap-2.5 rounded-[4px] border border-black/10 bg-[#f2f1ed] hover:bg-[#e7e5df] px-4 py-2.5 text-sm font-medium text-[#0c0c0c] cursor-pointer transition-colors"
+              className="group hidden sm:inline-flex items-center gap-2.5 rounded-none border border-black/10 bg-[#f2f1ed] hover:bg-[#e7e5df] px-4 py-2.5 text-sm font-medium text-[#0c0c0c] cursor-pointer transition-colors"
             >
               <RollingText text="Download Resume" />
               <span
@@ -208,9 +251,21 @@ const Header = () => {
                 aria-controls="mobile-menu"
                 aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
               >
-                <span className="w-6 h-0.5 bg-[#0c0c0c]" />
-                <span className="w-6 h-0.5 bg-[#0c0c0c]" />
-                <span className="w-6 h-0.5 bg-[#0c0c0c]" />
+                <span
+                  className={`w-6 h-0.5 transition-colors duration-300 ${
+                    isOverDark ? "bg-white" : "bg-[#0c0c0c]"
+                  }`}
+                />
+                <span
+                  className={`w-6 h-0.5 transition-colors duration-300 ${
+                    isOverDark ? "bg-white" : "bg-[#0c0c0c]"
+                  }`}
+                />
+                <span
+                  className={`w-6 h-0.5 transition-colors duration-300 ${
+                    isOverDark ? "bg-white" : "bg-[#0c0c0c]"
+                  }`}
+                />
               </button>
             </div>
           </div>
@@ -265,7 +320,7 @@ const Header = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="mt-4 inline-flex items-center gap-2.5 rounded-md bg-white text-[#0c0c0c] px-5 py-3 text-base font-medium"
+              className="mt-4 inline-flex items-center gap-2.5 rounded-none bg-white text-[#0c0c0c] px-5 py-3 text-base font-medium"
             >
               <span>Download Resume</span>
               <span className="w-2 h-2 rounded-full bg-[#ff4d1c]" aria-hidden="true" />

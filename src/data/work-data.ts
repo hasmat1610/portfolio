@@ -29,10 +29,10 @@ export const TECHNOLOGIES = {
 
 export const workData: WorkItem[] = [
   {
-    image: "/images/work/showcase/collegeease.jpg",
+    image: "/images/work/showcase/collegeease.webp",
     title: "CollegeEase",
     description:
-      "College admissions web app built in React and Sass with counselor workflows and student progress tracking.",
+      "College admissions counseling platform where I built responsive dashboard screens, reusable UI components, and Lottie state animations using React, Bootstrap, and Sass.",
     website: "https://app.collegeease.com/auth/signup",
     technologies: [
       TECHNOLOGIES.react,
@@ -45,40 +45,40 @@ export const workData: WorkItem[] = [
     slug: "collegeease",
   },
   {
-    image: "/images/work/showcase/divorcex.jpg",
+    image: "/images/work/showcase/divorcex.webp",
     title: "DivorceX",
     description:
-      "Co-parenting React and Tailwind app with shared calendar scheduling, expense tracking, and parent messaging tools.",
+      "Co-parenting web platform where I built responsive dashboard screens and a shared UI component library in React and Tailwind CSS.",
     website: "https://app.divorcex.ai/auth/signup",
     technologies: [TECHNOLOGIES.react, TECHNOLOGIES.node, TECHNOLOGIES.tailwind],
     category: "react",
     slug: "divorcex",
   },
   {
-    image: "/images/work/showcase/insyd.jpg",
+    image: "/images/work/showcase/insyd.webp",
     title: "Insyd",
     description:
-      "Anonymous mental health community built with Next.js, giving members a private space to share and connect.",
+      "Mental health community platform where I built responsive frontend pages, accessible layouts, and AOS scroll transitions using Next.js.",
     website: "https://insyd.app/",
     technologies: [TECHNOLOGIES.nextjs, TECHNOLOGIES.node, TECHNOLOGIES.aos],
     category: "react",
     slug: "insyd",
   },
   {
-    image: "/images/work/showcase/mukandsumi.jpg",
+    image: "/images/work/showcase/mukandsumi.webp",
     title: "MukandSumi",
     description:
-      "Corporate WordPress site for a 50-year steel manufacturer, rebuilt with responsive layouts and fast page loads.",
+      "Corporate website for an industrial steel manufacturer where I built responsive WordPress templates, jQuery interactions, and AOS scroll animations.",
     website: "https://www.mukandsumi.com/",
     technologies: [TECHNOLOGIES.wordpress, TECHNOLOGIES.jquery, TECHNOLOGIES.aos],
     category: "wordpress",
     slug: "mukandsumi",
   },
   {
-    image: "/images/work/showcase/modenx.jpg",
+    image: "/images/work/showcase/modenx.webp",
     title: "ModenX",
     description:
-      "WordPress marketing site for a retail analytics platform featuring Lottie motion and interactive sections.",
+      "Retail technology website where I developed responsive WordPress layouts, interactive UI sections, and Lottie animations with jQuery.",
     website: "https://modenx.marchingants.org/",
     technologies: [
       TECHNOLOGIES.wordpress,
@@ -89,10 +89,10 @@ export const workData: WorkItem[] = [
     slug: "modenx",
   },
   {
-    image: "/images/work/showcase/theomkargroup.jpg",
+    image: "/images/work/showcase/theomkargroup.webp",
     title: "The Omkar Group",
     description:
-      "Real estate and construction WordPress site built with Bootstrap grids and custom GSAP scroll animations.",
+      "Real estate and construction website where I built responsive WordPress pages with Bootstrap grids, jQuery, GSAP, and AOS animations.",
     website: "https://theomkargroup.com/",
     technologies: [
       TECHNOLOGIES.wordpress,

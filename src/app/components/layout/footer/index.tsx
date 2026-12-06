@@ -2,6 +2,7 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -62,11 +63,11 @@ const Footer = () => {
         const pct = Math.min(90, Math.max(15, Math.round((hour / 24) * 100)));
         setIstInfo({
           time: timeStr,
-          status: inZone ? "🎧 in the zone" : "🌙 off-hours",
+          status: inZone ? "IST · in the zone" : "IST · off-hours",
           pct,
         });
       } catch {
-        setIstInfo({ time: "--:--", status: "🎧 in the zone", pct: 60 });
+        setIstInfo({ time: "--:--", status: "IST · in the zone", pct: 60 });
       }
     };
 
@@ -81,6 +82,24 @@ const Footer = () => {
     if (!el) return;
 
     const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".footer-card",
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.55,
+          stagger: 0.06,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            once: true,
+          },
+        }
+      );
+
       gsap.fromTo(
         ".footer-wordmark",
         { y: 45, opacity: 0 },
@@ -119,7 +138,7 @@ const Footer = () => {
       topLeft: "Experience",
       topRight: "UI",
       value: "8+",
-      status: "🚀 React & Next.js",
+      status: "Years in frontend",
       pct: 85,
       isHome: false,
       rotate: "rotate-1",
@@ -128,7 +147,7 @@ const Footer = () => {
       topLeft: "Websites",
       topRight: "PRO",
       value: "50+",
-      status: "⚡ client & agency builds",
+      status: "Client & agency sites",
       pct: 80,
       isHome: false,
       rotate: "-rotate-1",
@@ -137,7 +156,7 @@ const Footer = () => {
       topLeft: "Stack",
       topRight: "FE",
       value: "3",
-      status: "✨ React · Next.js · WP",
+      status: "React · Next.js · WP",
       pct: 75,
       isHome: false,
       rotate: "rotate-2",
@@ -161,7 +180,7 @@ const Footer = () => {
         <meta itemProp="addressRegion" content="Gujarat" />
         <meta itemProp="addressCountry" content="India" />
       </div>
-      <div className="w-full px-5 md:px-10 max-w-[1800px] mx-auto">
+      <div className="w-full px-5 md:px-8 max-w-[1800px] mx-auto">
         {/* Top Row: Location Headline + Portfolio Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
           {/* Left Copy */}
@@ -184,7 +203,7 @@ const Footer = () => {
               {cards.map((card) => (
                 <div
                   key={card.topLeft}
-                  className={`${card.rotate} rounded-xl border-2 border-[#111111] shadow-[3px_3px_0_#111111] p-3 transition-all duration-200 ease-out hover:rotate-0 hover:-translate-y-1.5 hover:shadow-[5px_5px_0_#111111] ${
+                  className={`footer-card ${card.rotate} rounded-none border-2 border-[#111111] shadow-[3px_3px_0_#111111] p-3 transition-all duration-200 ease-out hover:rotate-0 hover:-translate-y-1.5 hover:shadow-[5px_5px_0_#111111] ${
                     card.isHome
                       ? "bg-[#A3E635] text-[#111111]"
                       : "bg-white text-[#111111]"
@@ -192,17 +211,17 @@ const Footer = () => {
                 >
                   <div className="flex items-center justify-between text-[10px] font-semibold">
                     <span className="truncate">{card.topLeft}</span>
-                    <span className="opacity-60">{card.topRight}</span>
+                    <span className="font-mono text-[#111111]/75">{card.topRight}</span>
                   </div>
                   <div className="mt-1.5 text-2xl sm:text-[26px] font-bold tracking-tight tabular-nums leading-none">
                     {card.value}
                   </div>
-                  <div className="mt-2.5 text-[9px] font-medium text-black/65 truncate">
+                  <div className="mt-2.5 text-[11px] font-medium text-[#111111]/85 truncate">
                     {card.status}
                   </div>
-                  <div className="mt-1.5 relative h-1.5 w-full rounded-full bg-black/10 overflow-hidden">
+                  <div className="mt-1.5 relative h-1.5 w-full rounded-none bg-black/10 overflow-hidden">
                     <div
-                      className="absolute inset-y-0 left-0 bg-[#111111] rounded-full transition-all duration-500"
+                      className="absolute inset-y-0 left-0 bg-[#111111] rounded-none transition-all duration-500"
                       style={{ width: `${card.pct}%` }}
                     />
                   </div>
@@ -212,7 +231,7 @@ const Footer = () => {
 
             {/* Lime Availability Pill */}
             <div className="mt-4 self-center">
-              <span className="inline-block -rotate-1 px-4 py-1.5 rounded-full bg-[#A3E635] border-2 border-[#111111] shadow-[2px_2px_0_#111111] text-[10px] sm:text-[11px] font-bold text-[#111111] transition-all duration-200 hover:rotate-0 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#111111]">
+              <span className="inline-block -rotate-1 px-4 py-1.5 rounded-none bg-[#A3E635] border-2 border-[#111111] shadow-[2px_2px_0_#111111] text-[10px] sm:text-[11px] font-bold text-[#111111] transition-all duration-200 hover:rotate-0 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#111111]">
                 ✦ open to full-time roles · IST / Remote
               </span>
             </div>
@@ -231,7 +250,7 @@ const Footer = () => {
                 download={pill.download}
                 aria-label={pill.ariaLabel}
                 itemProp={pill.external && !pill.download ? "sameAs" : undefined}
-                className={`${pill.rotate} group inline-flex items-center gap-1 rounded-full border-2 border-[#111111] bg-white text-[#111111] px-4 py-1.5 text-xs font-bold shadow-[2px_2px_0_#111111] hover:bg-[#A3E635] hover:rotate-0 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#111111] active:translate-y-0 active:shadow-[1px_1px_0_#111111] transition-all duration-200`}
+                className={`${pill.rotate} group inline-flex items-center gap-1 rounded-none border-2 border-[#111111] bg-white text-[#111111] px-4 py-1.5 text-xs font-bold shadow-[2px_2px_0_#111111] hover:bg-[#A3E635] hover:rotate-0 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#111111] active:translate-y-0 active:shadow-[1px_1px_0_#111111] transition-all duration-200`}
               >
                 <span>{pill.label}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
@@ -242,7 +261,7 @@ const Footer = () => {
           <button
             type="button"
             onClick={scrollToTop}
-            className="group inline-flex items-center gap-1.5 rounded-full bg-white text-[#111111] px-4 py-2 text-xs font-semibold shadow-[0_8px_20px_-6px_rgba(0,0,0,0.3)] hover:scale-[1.04] hover:shadow-[0_12px_24px_-6px_rgba(0,0,0,0.38)] cursor-pointer transition-all duration-200"
+            className="group inline-flex items-center gap-1.5 rounded-none bg-white text-[#111111] px-4 py-2 text-xs font-semibold shadow-[0_8px_20px_-6px_rgba(0,0,0,0.3)] hover:scale-[1.04] hover:shadow-[0_12px_24px_-6px_rgba(0,0,0,0.38)] cursor-pointer transition-all duration-200"
           >
             <ArrowUp className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
             <span>Back to top</span>
@@ -261,7 +280,7 @@ const Footer = () => {
               <span
                 id="tooltip-harsh"
                 role="tooltip"
-                className="hidden md:block pointer-events-none absolute -top-14 left-1/2 -translate-x-1/2 translate-y-2 opacity-0 scale-90 rotate-2 group-hover/h:opacity-100 group-hover/h:translate-y-0 group-hover/h:scale-100 group-focus/h:opacity-100 group-focus/h:translate-y-0 group-focus/h:scale-100 transition-all duration-200 ease-out whitespace-nowrap rounded-full border-2 border-[#111111] bg-white text-[#111111] px-4 py-1.5 text-sm font-bold tracking-normal shadow-[3px_3px_0_#111111] z-20"
+                className="hidden md:block pointer-events-none absolute -top-14 left-1/2 -translate-x-1/2 translate-y-2 opacity-0 scale-90 rotate-2 group-hover/h:opacity-100 group-hover/h:translate-y-0 group-hover/h:scale-100 group-focus/h:opacity-100 group-focus/h:translate-y-0 group-focus/h:scale-100 transition-all duration-200 ease-out whitespace-nowrap rounded-none border-2 border-[#111111] bg-white text-[#111111] px-4 py-1.5 text-sm font-bold tracking-normal shadow-[3px_3px_0_#111111] z-20"
               >
                 You can also call me Harsh 😊
               </span>
@@ -276,7 +295,7 @@ const Footer = () => {
               <span
                 id="tooltip-fullname"
                 role="tooltip"
-                className="hidden md:block pointer-events-none absolute -top-14 left-1/2 -translate-x-1/2 translate-y-2 opacity-0 scale-90 -rotate-2 group-hover/b:opacity-100 group-hover/b:translate-y-0 group-hover/b:scale-100 group-focus/b:opacity-100 group-focus/b:translate-y-0 group-focus/b:scale-100 transition-all duration-200 ease-out whitespace-nowrap rounded-full border-2 border-[#111111] bg-[#A3E635] text-[#111111] px-4 py-1.5 text-sm font-bold tracking-normal shadow-[3px_3px_0_#111111] z-20"
+                className="hidden md:block pointer-events-none absolute -top-14 left-1/2 -translate-x-1/2 translate-y-2 opacity-0 scale-90 -rotate-2 group-hover/b:opacity-100 group-hover/b:translate-y-0 group-hover/b:scale-100 group-focus/b:opacity-100 group-focus/b:translate-y-0 group-focus/b:scale-100 transition-all duration-200 ease-out whitespace-nowrap rounded-none border-2 border-[#111111] bg-[#A3E635] text-[#111111] px-4 py-1.5 text-sm font-bold tracking-normal shadow-[3px_3px_0_#111111] z-20"
               >
                 Hasmat Balchandbhai Patel
               </span>
@@ -290,7 +309,7 @@ const Footer = () => {
               <span
                 id="tooltip-samaj"
                 role="tooltip"
-                className="hidden md:block pointer-events-none absolute -top-14 left-1/2 -translate-x-1/2 translate-y-2 opacity-0 scale-90 rotate-2 group-hover/p:opacity-100 group-hover/p:translate-y-0 group-hover/p:scale-100 group-focus/p:opacity-100 group-focus/p:translate-y-0 group-focus/p:scale-100 transition-all duration-200 ease-out whitespace-nowrap rounded-full border-2 border-[#111111] bg-white text-[#111111] px-4 py-1.5 text-sm font-bold tracking-normal shadow-[3px_3px_0_#111111] z-20"
+                className="hidden md:block pointer-events-none absolute -top-14 left-1/2 -translate-x-1/2 translate-y-2 opacity-0 scale-90 rotate-2 group-hover/p:opacity-100 group-hover/p:translate-y-0 group-hover/p:scale-100 group-focus/p:opacity-100 group-focus/p:translate-y-0 group-focus/p:scale-100 transition-all duration-200 ease-out whitespace-nowrap rounded-none border-2 border-[#111111] bg-white text-[#111111] px-4 py-1.5 text-sm font-bold tracking-normal shadow-[3px_3px_0_#111111] z-20"
               >
                 48 Gam Kadva Patidar Samaj
               </span>
@@ -300,7 +319,12 @@ const Footer = () => {
 
         {/* Bottom Copyright Strip */}
         <div className="pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/75">
-          <span>&copy; {new Date().getFullYear()} Hasmat B. Patel</span>
+          <span>
+            &copy; {new Date().getFullYear()}{" "}
+            <Link href="/" className="hover:text-white underline-offset-4 hover:underline transition-colors">
+              Hasmat B. Patel
+            </Link>
+          </span>
           <span>
             <span className="text-[#ff6b8b]" aria-hidden="true">
               ♥

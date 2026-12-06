@@ -35,13 +35,13 @@ export default function ErrorPage({
           <button
             type="button"
             onClick={reset}
-            className="group inline-flex items-center gap-2 rounded-[6px] bg-[#0c0c0c] text-white px-5 py-2.5 text-sm font-medium hover:bg-[#ff4d1c] transition-colors cursor-pointer"
+            className="group inline-flex items-center gap-2 rounded-none bg-[#0c0c0c] text-white px-5 py-2.5 text-sm font-medium hover:bg-[#ff4d1c] transition-colors cursor-pointer"
           >
             <RollingText text="Try Again" />
           </button>
           <Link
             href="/"
-            className="group inline-flex items-center gap-2 rounded-[6px] border border-black/15 bg-[#f2f1ed] hover:bg-[#e7e5df] px-5 py-2.5 text-sm font-medium text-[#0c0c0c] transition-colors"
+            className="group inline-flex items-center gap-2 rounded-none border border-black/15 bg-[#f2f1ed] hover:bg-[#e7e5df] px-5 py-2.5 text-sm font-medium text-[#0c0c0c] transition-colors"
           >
             <RollingText text="Back to Home" />
           </Link>

@@ -1,6 +1,14 @@
-import React from "react";
+"use client";
+
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useRef } from "react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const ExperienceSec = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
   const experiences = [
     {
       year: "Mar 2026 – Present",
@@ -44,26 +52,55 @@ const ExperienceSec = () => {
     },
   ];
 
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".exp-reveal",
+        { y: 22, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger: 0.09,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 80%",
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="experience"
       aria-labelledby="experience-heading"
       className="bg-[#faf9f6] text-[#0c0c0c] border-t border-black/10 py-20 md:py-28"
     >
       <div className="w-full px-5 md:px-8 max-w-[1800px] mx-auto">
         {/* Editorial Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-10 md:mb-14 border-b border-black/10">
+        <div className="exp-reveal flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-10 md:mb-14 border-b border-black/10">
           <div>
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-black/30 text-[10px] font-medium tracking-[0.06em] uppercase text-[#0c0c0c] mb-4">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-none border border-black/45 text-[10px] font-medium tracking-[0.06em] uppercase leading-none text-[#0c0c0c] mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#ff4d1c]" aria-hidden="true" />
-              <span>Experience · 0{experiences.length} Roles</span>
+              <span>Experience · {String(experiences.length).padStart(2, "0")} Roles</span>
             </span>
             <h2
               id="experience-heading"
               className="text-4xl sm:text-5xl md:text-[56px] font-semibold tracking-[-0.04em] leading-[1.03] text-[#0c0c0c]"
             >
               Career timeline.{" "}
-              <span className="text-[#999999]">8+ years building web UI.</span>
+              <span className="text-[#737373]">8+ years building web UI.</span>
             </h2>
           </div>
         </div>
@@ -73,7 +110,7 @@ const ExperienceSec = () => {
           {experiences.map((exp) => (
             <div
               key={exp.companyName}
-              className="py-8 md:py-10 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
+              className="exp-reveal py-8 md:py-10 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
             >
               {/* Left: Date & Role */}
               <div className="md:col-span-4">

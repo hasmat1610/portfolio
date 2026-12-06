@@ -13,7 +13,7 @@ export default function NotFound() {
 
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-[-0.04em] leading-[0.98] text-[#0c0c0c]">
           Page not found.{" "}
-          <span className="block text-[#999999] mt-1">Let&apos;s get you back.</span>
+          <span className="block text-[#737373] mt-1">Let&apos;s get you back.</span>
         </h1>
 
         <p className="mt-5 max-w-md text-sm sm:text-base text-[#525252]">
@@ -22,7 +22,7 @@ export default function NotFound() {
 
         <Link
           href="/"
-          className="group mt-8 inline-flex items-center gap-2 rounded-[6px] bg-[#0c0c0c] text-white px-5 py-2.5 text-sm font-medium hover:bg-[#ff4d1c] transition-colors"
+          className="group mt-8 inline-flex items-center gap-2 rounded-none bg-[#0c0c0c] text-white px-5 py-2.5 text-sm font-medium hover:bg-[#ff4d1c] transition-colors"
         >
           <RollingText text="Back to Home" />
           <ArrowUpRight

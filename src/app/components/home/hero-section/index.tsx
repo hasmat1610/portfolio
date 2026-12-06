@@ -1,26 +1,26 @@
 "use client";
 
 import gsap from "gsap";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import Image from "next/image";
+import { ArrowDownRight, ArrowUpRight, FileText } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { TechLogo } from "../../shared/tech-logo";
 import { RollingText } from "../../shared/rolling-text";
+import { ImageWithLoader } from "../../shared/image-with-loader";
 import { HeroCanvas } from "./hero-canvas";
 
-const PILL_TAGS_TOP = [{ label: "UI/UX DESIGN", slideIndex: 0 }];
+const PILL_TAGS_TOP = [{ label: "UI ENGINEERING", slideIndex: 0 }];
 const PILL_TAGS_BOTTOM = [
-  { label: "REACT & NEXT.JS", slideIndex: 2 },
+  { label: "REACT.JS & NEXT.JS", slideIndex: 2 },
   { label: "WORDPRESS", slideIndex: 1 },
 ];
 
 const PORTFOLIO_REEL_IMAGES = [
-  { src: "/images/work/insyd.webp", alt: "Insyd portfolio project", title: "Insyd" },
-  { src: "/images/work/modenx.webp", alt: "Modenx portfolio project", title: "ModenX" },
-  { src: "/images/work/divorcex.webp", alt: "Divorcex portfolio project", title: "DivorceX" },
-  { src: "/images/work/collegeease.webp", alt: "CollegeEase portfolio project", title: "CollegeEase" },
-  { src: "/images/work/mukandsumi.webp", alt: "Mukand Sumi portfolio project", title: "MukandSumi" },
-  { src: "/images/work/theomkargroup.webp", alt: "The Omkar Group portfolio project", title: "The Omkar Group" },
+  { src: "/images/work/showcase/insyd.webp", alt: "Insyd portfolio project", title: "Insyd" },
+  { src: "/images/work/showcase/modenx.webp", alt: "ModenX portfolio project", title: "ModenX" },
+  { src: "/images/work/showcase/divorcex.webp", alt: "DivorceX portfolio project", title: "DivorceX" },
+  { src: "/images/work/showcase/collegeease.webp", alt: "CollegeEase portfolio project", title: "CollegeEase" },
+  { src: "/images/work/showcase/mukandsumi.webp", alt: "MukandSumi portfolio project", title: "MukandSumi" },
+  { src: "/images/work/showcase/theomkargroup.webp", alt: "The Omkar Group portfolio project", title: "The Omkar Group" },
 ];
 
 type TechItem = {
@@ -32,8 +32,8 @@ type TechItem = {
 const CORE_TECH_STACK: TechItem[] = [
   { name: "React.js", icon: "/images/home/education-skill/react-icon.svg" },
   { name: "Next.js", icon: "/images/home/education-skill/next-icon.svg" },
-  { name: "TypeScript" },
-  { name: "Astro" },
+  { name: "TypeScript", slug: "typescript" },
+  { name: "Astro", slug: "astro" },
   { name: "Tailwind CSS", icon: "/images/home/education-skill/tailwind-icon.svg" },
   { name: "GSAP", slug: "gsap" },
   { name: "Framer Motion", icon: "/images/home/education-skill/framer-icon.svg" },
@@ -109,7 +109,7 @@ const HeroSection = () => {
     <section
       ref={heroRef}
       aria-label="Hero Banner"
-      className="relative overflow-hidden bg-[#faf9f6] text-[#0c0c0c] pt-20 md:pt-24 min-h-dvh flex flex-col justify-between cv"
+      className="relative overflow-hidden bg-[#faf9f6] text-[#0c0c0c] pt-20 md:pt-24 min-h-dvh flex flex-col justify-between"
     >
       <HeroCanvas />
 
@@ -117,7 +117,7 @@ const HeroSection = () => {
       <div className="relative z-10 w-full px-5 md:px-8 flex-1 flex flex-col items-center justify-center py-8 md:py-10">
         <div className="w-full max-w-[1800px] mx-auto flex flex-col items-center text-center">
           {/* 3-Line Editorial Headline */}
-          <h1 className="w-full flex flex-col items-center font-semibold tracking-[-0.045em] leading-[0.94] text-[#0c0c0c] text-[clamp(2.6rem,7.8vw,6.5rem)] select-none">
+          <h1 className="w-full flex flex-col items-center font-semibold tracking-[-0.045em] leading-[0.94] text-[#0c0c0c] text-[clamp(1.85rem,7.8vw,6.5rem)] select-none">
             {/* Line 1: I build + Stacked Pill Badges */}
             <span className="hero-reveal inline-flex flex-wrap items-end justify-center gap-x-3 md:gap-x-4 gap-y-2">
               <span>I build</span>
@@ -133,7 +133,7 @@ const HeroSection = () => {
                       }}
                       onMouseLeave={() => setIsReelPaused(false)}
                       onClick={() => scrollToSection("works")}
-                      className="px-2.5 py-[3px] rounded-full border border-black/45 text-[9px] md:text-[10px] font-medium tracking-[0.04em] uppercase leading-none text-[#0c0c0c] hover:bg-[#0c0c0c] hover:text-white hover:border-[#0c0c0c] transition-colors cursor-pointer"
+                      className="px-2.5 py-[3px] rounded-none border border-black/45 text-[9px] md:text-[10px] font-medium tracking-[0.04em] uppercase leading-none text-[#0c0c0c] hover:bg-[#0c0c0c] hover:text-white hover:border-[#0c0c0c] transition-colors cursor-pointer"
                     >
                       {tag.label}
                     </button>
@@ -150,7 +150,7 @@ const HeroSection = () => {
                       }}
                       onMouseLeave={() => setIsReelPaused(false)}
                       onClick={() => scrollToSection("works")}
-                      className="px-2.5 py-[3px] rounded-full border border-black/45 text-[9px] md:text-[10px] font-medium tracking-[0.04em] uppercase leading-none text-[#0c0c0c] hover:bg-[#0c0c0c] hover:text-white hover:border-[#0c0c0c] transition-colors cursor-pointer"
+                      className="px-2.5 py-[3px] rounded-none border border-black/45 text-[9px] md:text-[10px] font-medium tracking-[0.04em] uppercase leading-none text-[#0c0c0c] hover:bg-[#0c0c0c] hover:text-white hover:border-[#0c0c0c] transition-colors cursor-pointer"
                     >
                       {tag.label}
                     </button>
@@ -160,7 +160,7 @@ const HeroSection = () => {
             </span>
 
             {/* Line 2: interfaces + Inline Portfolio Reel + people */}
-            <span className="hero-reveal inline-flex items-center justify-center gap-2.5 sm:gap-4 md:gap-5 mt-1 md:mt-1.5">
+            <span className="hero-reveal inline-flex items-center justify-center gap-2 sm:gap-4 md:gap-5 mt-1 md:mt-1.5">
               <span>interfaces</span>
               <button
                 type="button"
@@ -168,17 +168,18 @@ const HeroSection = () => {
                 onMouseEnter={() => setIsReelPaused(true)}
                 onMouseLeave={() => setIsReelPaused(false)}
                 aria-label={`View ${PORTFOLIO_REEL_IMAGES[activeSlide].title} and latest works`}
-                className="group/reel relative inline-block w-[96px] h-[56px] sm:w-[155px] sm:h-[90px] md:w-[196px] md:h-[112px] lg:w-[224px] lg:h-[126px] rounded-[6px] overflow-hidden bg-[#141414] border border-black/15 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.35)] shrink-0 align-middle cursor-pointer transition-transform duration-300 hover:scale-[1.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4d1c]"
+                className="group/reel relative inline-block w-[72px] h-[44px] sm:w-[155px] sm:h-[90px] md:w-[196px] md:h-[112px] lg:w-[224px] lg:h-[126px] rounded-none overflow-hidden bg-[#141414] shadow-[0_12px_30px_-14px_rgba(0,0,0,0.35)] shrink-0 align-middle cursor-pointer transition-transform duration-300 hover:scale-[1.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4d1c]"
               >
                 {PORTFOLIO_REEL_IMAGES.map((item, idx) => {
                   const isActive = idx === activeSlide;
                   return (
-                    <Image
+                    <ImageWithLoader
                       key={item.src}
                       src={item.src}
                       alt={item.alt}
+                      fallbackLabel={item.title}
                       fill
-                      sizes="(max-width: 640px) 96px, (max-width: 768px) 155px, 224px"
+                      sizes="(max-width: 640px) 72px, (max-width: 768px) 155px, 224px"
                       priority={idx === 0}
                       className={`object-cover transition-all duration-500 ease-out ${
                         isActive
@@ -202,25 +203,30 @@ const HeroSection = () => {
             <span className="hero-reveal mt-0.5 md:mt-1">can&apos;t scroll past</span>
           </h1>
 
-          {/* 2-Line Centered Subtitle */}
-          <div className="hero-reveal mt-7 md:mt-8 max-w-2xl mx-auto space-y-1">
+          {/* 2-Line Centered Introduction */}
+          <div className="hero-reveal mt-7 md:mt-8 max-w-3xl mx-auto space-y-1">
             <p className="text-xs sm:text-sm md:text-[15px] font-medium text-[#181818] leading-snug">
-              Senior Frontend Developer based in Ahmedabad, India.
-            </p>
-            <p className="text-xs sm:text-sm md:text-[15px] font-medium text-[#181818] leading-snug">
-              <span className="text-[#ff4d1c] font-semibold">
-                8+ years of experience
+              Hasmat Patel —{" "}
+              <span className="text-[#d9380b] font-semibold">
+                Senior Frontend Developer
               </span>{" "}
-              building responsive websites and web applications in React, Next.js, and WordPress.
+              with 8+ years of experience based in Ahmedabad, India.
+            </p>
+            <p className="text-xs sm:text-sm md:text-[15px] font-medium text-[#525252] leading-snug">
+              Specializing in{" "}
+              <span className="text-[#0c0c0c] font-medium">
+                React.js, Next.js, WordPress, and UI Engineering
+              </span>{" "}
+              for responsive, accessible web applications.
             </p>
           </div>
 
-          {/* Primary & Secondary Hero CTAs */}
-          <div className="hero-reveal mt-6 md:mt-7 flex flex-wrap items-center justify-center gap-3">
+          {/* Primary, Secondary & Resume CTAs */}
+          <div className="hero-reveal mt-6 md:mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => scrollToSection("works")}
-              className="group inline-flex items-center gap-2 rounded-[6px] bg-[#0c0c0c] text-white px-5 py-2.5 text-sm font-medium hover:bg-[#ff4d1c] transition-colors cursor-pointer"
+              className="group inline-flex items-center gap-2 rounded-none bg-[#0c0c0c] text-white px-5 py-2.5 text-sm font-medium hover:bg-[#ff4d1c] transition-colors cursor-pointer"
             >
               <RollingText text="View Works" />
               <ArrowDownRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" aria-hidden="true" />
@@ -228,11 +234,21 @@ const HeroSection = () => {
             <button
               type="button"
               onClick={() => scrollToSection("contact")}
-              className="group inline-flex items-center gap-2.5 rounded-[6px] border border-black/15 bg-[#f2f1ed] hover:bg-[#e7e5df] px-5 py-2.5 text-sm font-medium text-[#0c0c0c] transition-colors cursor-pointer"
+              className="group inline-flex items-center gap-2.5 rounded-none border border-black/15 bg-[#f2f1ed] hover:bg-[#e7e5df] px-5 py-2.5 text-sm font-medium text-[#0c0c0c] transition-colors cursor-pointer"
             >
               <RollingText text="Let's Talk" />
               <span className="w-2 h-2 rounded-full bg-[#ff4d1c] transition-transform duration-300 group-hover:scale-125" aria-hidden="true" />
             </button>
+            <a
+              href="/hasmat-resume.pdf"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group sm:hidden inline-flex items-center gap-2 rounded-none border border-black/15 bg-white hover:border-[#0c0c0c] px-5 py-2.5 text-sm font-medium text-[#0c0c0c] transition-colors cursor-pointer"
+            >
+              <FileText className="w-4 h-4 text-[#ff4d1c] transition-transform duration-300 group-hover:scale-110" aria-hidden="true" />
+              <RollingText text="Download Resume" />
+            </a>
           </div>
         </div>
       </div>

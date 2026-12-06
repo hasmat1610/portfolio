@@ -3,168 +3,304 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { workData } from "@/data/work-data";
+import { ImageWithLoader } from "../../shared/image-with-loader";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type FilterKey = "all" | "react" | "wordpress";
-
-const FILTERS: { key: FilterKey; label: string }[] = [
-  { key: "all", label: "All" },
-  { key: "react", label: "React & Next.js" },
-  { key: "wordpress", label: "WordPress" },
-];
-
 const LatestWork = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
-
-  const filteredWorks =
-    activeFilter === "all"
-      ? workData
-      : workData.filter((item) => item.category === activeFilter);
+  const stackRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const stackEl = stackRef.current;
+    if (!el || !stackEl) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const updateActiveCardFromScroll = () => {
+      const focalY = window.innerHeight * 0.48;
+      let closestIdx = 0;
+      let minDistance = Number.POSITIVE_INFINITY;
+
+      cardRefs.current.forEach((cardEl, idx) => {
+        if (!cardEl) return;
+        const rect = cardEl.getBoundingClientRect();
+        const centerY = rect.top + rect.height / 2;
+        const distance = Math.abs(centerY - focalY);
+        if (distance < minDistance) {
+          minDistance = distance;
+          closestIdx = idx;
+        }
+      });
+
+      setActiveIndex((prev) => (prev === closestIdx ? prev : closestIdx));
+    };
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".work-card",
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: 0.08,
-          ease: "power3.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 78%",
-            once: true,
-          },
-        }
-      );
+      if (!reducedMotion) {
+        gsap.fromTo(
+          ".works-header-reveal",
+          { y: 22, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 82%",
+              once: true,
+            },
+          }
+        );
+
+        gsap.fromTo(
+          ".work-mobile-card",
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: ".works-mobile-list",
+              start: "top 85%",
+              once: true,
+            },
+          }
+        );
+      }
+
+      ScrollTrigger.create({
+        trigger: stackEl,
+        start: "top 75%",
+        end: "bottom 25%",
+        invalidateOnRefresh: true,
+        onEnter: updateActiveCardFromScroll,
+        onEnterBack: updateActiveCardFromScroll,
+        onUpdate: updateActiveCardFromScroll,
+      });
     }, sectionRef);
 
-    return () => ctx.revert();
+    const handleLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", handleLoad);
+
+    return () => {
+      window.removeEventListener("load", handleLoad);
+      ctx.revert();
+    };
   }, []);
+
+  const activeWork = workData[activeIndex] ?? workData[0];
+  const categoryLabel =
+    activeWork.category === "react" ? "React & Next.js" : "WordPress";
 
   return (
     <section
       ref={sectionRef}
       id="works"
-      className="bg-white text-[#111111] border-t border-black/10 py-20 md:py-28"
+      className="relative bg-[#faf9f6] text-[#111111] border-t border-black/10 py-20 md:py-28"
       aria-labelledby="latest-works-heading"
     >
       <div className="w-full px-5 md:px-8 max-w-[1800px] mx-auto">
-        {/* Editorial Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-10 md:mb-14 border-b border-black/10">
-          <div>
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-black/30 text-[10px] font-medium tracking-[0.06em] uppercase text-[#0c0c0c] mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ff4d1c]" aria-hidden="true" />
-              <span>Selected Works · {filteredWorks.length.toString().padStart(2, "0")}</span>
-            </span>
+        {/* Centered Editorial Header */}
+        <div className="flex flex-col items-center text-center pb-14 md:pb-20 border-b border-black/10">
+          <span className="works-header-reveal inline-flex items-center gap-2 px-3 py-1 rounded-none border border-black/45 text-[10px] font-medium uppercase tracking-[0.06em] leading-none text-[#0c0c0c] mb-5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#ff4d1c]" aria-hidden="true" />
+            <span>Selected Works</span>
+          </span>
+
+          <div className="works-header-reveal relative inline-flex items-start">
             <h2
               id="latest-works-heading"
-              className="text-4xl sm:text-5xl md:text-[56px] font-semibold tracking-[-0.04em] leading-[1.03] text-[#0c0c0c]"
+              className="text-4xl sm:text-6xl md:text-[68px] font-semibold tracking-[-0.04em] leading-[1.0] text-[#0c0c0c]"
             >
-              Selected projects.{" "}
-              <span className="text-[#999999]">Recent work.</span>
+              Featured projects
             </h2>
+            <span className="ml-2 mt-1 text-sm sm:text-base font-mono font-medium text-[#d9380b] tabular-nums">
+              ({workData.length.toString().padStart(2, "0")})
+            </span>
           </div>
 
-          {/* Hero-Style Flat Filter Switcher */}
-          <div
-            className="inline-flex items-center gap-1 rounded-[6px] border border-black/15 bg-[#f2f1ed] p-1 self-start md:self-auto shrink-0 whitespace-nowrap"
-            role="tablist"
-            aria-label="Filter projects by technology"
-          >
-            {FILTERS.map((filter) => {
-              const isActive = activeFilter === filter.key;
+          <p className="works-header-reveal mt-5 text-sm sm:text-base text-[#525252] leading-relaxed max-w-md">
+            Production web applications and marketing sites built with React, Next.js,
+            and WordPress.
+          </p>
+        </div>
+
+        {/* Desktop: Asymmetric Two-Column Sticky Split */}
+        <div className="hidden lg:grid lg:grid-cols-12 lg:gap-12 xl:gap-16 pt-14 items-start">
+          {/* Left Sticky Metadata Column */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28 min-h-[520px] flex flex-col justify-between py-4">
+            <div>
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-[#525252] mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#ff4d1c]" aria-hidden="true" />
+                <span>{categoryLabel}</span>
+              </div>
+
+              <h3 className="text-4xl xl:text-[54px] font-semibold tracking-[-0.04em] leading-[1.04] text-[#0c0c0c]">
+                {activeWork.title}
+              </h3>
+
+              <p className="mt-5 text-base xl:text-[17px] text-[#525252] leading-relaxed max-w-md">
+                {activeWork.description}
+              </p>
+
+              <div className="mt-6 flex flex-wrap gap-2">
+                {activeWork.technologies.map((tech) => (
+                  <span
+                    key={tech.label}
+                    className="px-3 py-1 rounded-none border border-black/45 text-[10px] font-medium uppercase tracking-[0.06em] leading-none text-[#0c0c0c]"
+                  >
+                    {tech.label}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Bottom-Anchored Project Metadata + Live Link */}
+            <div className="pt-10 border-t border-black/10 flex items-end justify-between gap-6">
+              <div className="flex items-start gap-10">
+                <div>
+                  <span className="block text-3xl xl:text-4xl font-semibold tracking-[-0.03em] text-[#ff4d1c] tabular-nums leading-none">
+                    {(activeIndex + 1).toString().padStart(2, "0")}
+                  </span>
+                  <span className="mt-1.5 block text-xs text-[#525252]">
+                    of {workData.length.toString().padStart(2, "0")} projects
+                  </span>
+                </div>
+
+                <div>
+                  <span className="block text-3xl xl:text-4xl font-semibold tracking-[-0.03em] text-[#ff4d1c] leading-none">
+                    {activeWork.technologies[0]?.label ?? categoryLabel}
+                  </span>
+                  <span className="mt-1.5 block text-xs text-[#525252]">
+                    Primary technology
+                  </span>
+                </div>
+              </div>
+
+              <Link
+                href={`/works/${activeWork.slug}`}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-none bg-[#0c0c0c] text-white text-xs font-medium hover:bg-[#ff4d1c] transition-colors shrink-0"
+              >
+                <span>View Case Study</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Vertical Media Stack with Active/Inactive Focus */}
+          <div ref={stackRef} className="lg:col-span-7 flex flex-col gap-6">
+            {workData.map(({ image, title, website, slug }, idx) => {
+              const isActive = idx === activeIndex;
+
               return (
-                <button
-                  key={filter.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveFilter(filter.key)}
-                  className={`px-3 sm:px-3.5 py-1.5 rounded-[4px] text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                <Link
+                  key={slug}
+                  ref={(el) => {
+                    cardRefs.current[idx] = el;
+                  }}
+                  href={`/works/${slug}`}
+                  aria-label={`View ${title} case study`}
+                  className={`group relative block overflow-hidden rounded-none bg-[#eae8e3] aspect-[16/10] origin-right transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isActive
-                      ? "bg-[#0c0c0c] text-white"
-                      : "text-[#0c0c0c]/75 hover:text-[#0c0c0c]"
+                      ? "opacity-100 scale-100 shadow-[0_24px_60px_-24px_rgba(12,12,12,0.22)]"
+                      : "opacity-30 scale-[0.96] grayscale-[65%] contrast-[0.92] hover:opacity-75 hover:grayscale-0"
                   }`}
                 >
-                  {filter.label}
-                </button>
+                  <ImageWithLoader
+                    src={image}
+                    alt={`${title} project preview`}
+                    fallbackLabel={title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+                  />
+
+                  {/* Halftone dot overlay on inactive cards */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+                      isActive ? "opacity-0" : "opacity-100"
+                    }`}
+                    style={{
+                      backgroundImage:
+                        "radial-gradient(rgba(12,12,12,0.16) 1px, transparent 1px)",
+                      backgroundSize: "6px 6px",
+                    }}
+                  />
+                </Link>
               );
             })}
           </div>
         </div>
 
-        {/* 2-Column Editorial Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12 md:gap-y-14">
-          {filteredWorks.map(({ image, title, description, website, slug, technologies }) => (
-            <article key={slug} className="work-card group flex flex-col">
-              {/* Project Thumbnail */}
+        {/* Mobile: Clean Single-Column Stack with Inline Metadata */}
+        <div className="works-mobile-list lg:hidden pt-10 flex flex-col gap-12">
+          {workData.map(({ image, title, description, website, slug, technologies, category }, idx) => (
+            <article key={slug} className="work-mobile-card flex flex-col">
               <Link
-                href={website}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Visit ${title} website`}
-                className="relative block overflow-hidden rounded-[8px] border border-black/10 bg-[#faf9f6] aspect-[16/10]"
+                href={`/works/${slug}`}
+                aria-label={`View ${title} case study`}
+                className="relative block overflow-hidden rounded-none bg-[#eae8e3] aspect-[16/10]"
               >
-                <Image
+                <ImageWithLoader
                   src={image}
-                  alt={title}
+                  alt={`${title} project preview`}
+                  fallbackLabel={title}
                   fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                  sizes="100vw"
+                  className="object-cover"
                 />
-                {/* Hero-Style Visit Site Badge */}
-                <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 rounded-[6px] bg-[#0c0c0c] text-white px-3.5 py-1.5 text-xs font-medium md:opacity-0 md:translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 group-hover:bg-[#ff4d1c] group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-300">
-                  <span>Visit Site</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </span>
               </Link>
 
-              {/* Editorial Metadata Below Image */}
-              <div className="mt-4 flex flex-col gap-2">
-                <div className="flex items-center justify-between gap-3">
+              <div className="pt-4">
+                <div className="flex items-center justify-between gap-3 mb-1.5">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#525252]">
+                    <span className="text-[#d9380b] font-semibold">
+                      {(idx + 1).toString().padStart(2, "0")}
+                    </span>{" "}
+                    · {category === "react" ? "React & Next.js" : "WordPress"}
+                  </span>
+
                   <Link
-                    href={website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#0c0c0c] group-hover:text-[#ff4d1c] transition-colors"
+                    href={`/works/${slug}`}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#0c0c0c] hover:text-[#ff4d1c] transition-colors"
                   >
-                    <span>{title}</span>
-                    <ArrowUpRight
-                      className="w-4 h-4 opacity-60 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
-                      aria-hidden="true"
-                    />
+                    <span>View Case Study</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </Link>
                 </div>
 
-                {/* Hero-Style Thin Outline Tech Pills */}
-                <div className="flex flex-wrap items-center gap-1.5">
+                <h3 className="text-2xl font-semibold tracking-[-0.03em] text-[#0c0c0c]">
+                  {title}
+                </h3>
+
+                <p className="mt-2 text-sm text-[#525252] leading-relaxed">
+                  {description}
+                </p>
+
+                <div className="mt-3.5 flex flex-wrap gap-1.5">
                   {technologies.map((tech) => (
                     <span
                       key={tech.label}
-                      className="px-2.5 py-[3px] rounded-full border border-black/25 text-[9px] md:text-[10px] font-medium tracking-[0.04em] uppercase leading-none text-[#0c0c0c]/80"
+                      className="px-2.5 py-1 rounded-none border border-black/45 text-[10px] font-medium uppercase tracking-[0.06em] leading-none text-[#0c0c0c]"
                     >
                       {tech.label}
                     </span>
                   ))}
                 </div>
-
-                <p className="mt-0.5 text-sm text-[#525252] leading-relaxed line-clamp-2">
-                  {description}
-                </p>
               </div>
             </article>
           ))}

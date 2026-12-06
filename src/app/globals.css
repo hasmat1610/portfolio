@@ -3,6 +3,11 @@
 @custom-variant dark (&:is(.dark *));
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     margin: 0;
     padding: 0;
