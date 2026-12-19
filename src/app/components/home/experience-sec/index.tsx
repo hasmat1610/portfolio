@@ -17,6 +17,8 @@ const ExperienceSec = () => {
       company: "www.manektech.com",
       type: "Full-time",
       current: true,
+      highlight: "Core Web Vitals & WCAG",
+      stack: ["React", "Next.js", "TypeScript", "Headless WP", "Figma MCP"],
       description:
         "Building production React, Next.js, and Headless WordPress interfaces with reusable TypeScript and JavaScript components. Translating Figma design systems via Figma MCP while checking Core Web Vitals, cross-browser rendering, and accessibility.",
     },
@@ -27,6 +29,8 @@ const ExperienceSec = () => {
       company: "www.techuz.com",
       type: "Full-time",
       current: false,
+      highlight: "Mentored juniors",
+      stack: ["React.js", "Next.js", "GSAP", "AOS", "Component Systems"],
       description:
         "Built responsive React.js and Next.js interfaces with reusable component patterns, improving frontend turnaround and page load performance. Added GSAP and AOS scroll animations and mentored junior frontend developers on component standards.",
     },
@@ -37,6 +41,8 @@ const ExperienceSec = () => {
       company: "www.nyusoft.com",
       type: "Full-time",
       current: false,
+      highlight: "PageSpeed optimization",
+      stack: ["HTML5", "CSS3", "WordPress", "REST APIs", "Performance"],
       description:
         "Delivered responsive HTML5, CSS3, and WordPress websites with a focus on PageSpeed optimization and asset cleanup. Collaborated with UI/UX and backend teams on API-connected views and mentored junior developers.",
     },
@@ -47,6 +53,8 @@ const ExperienceSec = () => {
       company: "www.citrusbug.com",
       type: "Full-time",
       current: false,
+      highlight: "50+ websites shipped",
+      stack: ["HTML5", "CSS3", "JavaScript", "Bootstrap", "Elementor"],
       description:
         "Built 50+ responsive websites in HTML5, CSS3, JavaScript, and Bootstrap with cross-browser testing, and converted static HTML builds into custom Elementor WordPress themes.",
     },
@@ -103,6 +111,16 @@ const ExperienceSec = () => {
               <span className="text-[#737373]">8+ years building web UI.</span>
             </h2>
           </div>
+
+          <div className="flex items-center gap-6 shrink-0 text-xs font-mono uppercase tracking-[0.06em] text-[#525252]">
+            <span>
+              <strong className="text-[#0c0c0c] font-semibold">4</strong> Agencies
+            </span>
+            <span className="text-black/20" aria-hidden="true">·</span>
+            <span>
+              <strong className="text-[#d9380b] font-semibold">50+</strong> Sites Shipped
+            </span>
+          </div>
         </div>
 
         {/* Experience Rows */}
@@ -126,6 +144,9 @@ const ExperienceSec = () => {
                 <h3 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#0c0c0c]">
                   {exp.title}
                 </h3>
+                <span className="mt-2 inline-block px-2 py-0.5 border border-[#ff4d1c]/35 bg-[#ff4d1c]/[0.06] text-[10px] font-mono font-medium uppercase tracking-[0.06em] text-[#d9380b]">
+                  {exp.highlight}
+                </span>
               </div>
 
               {/* Middle: Company & Type */}
@@ -147,11 +168,21 @@ const ExperienceSec = () => {
                 </div>
               </div>
 
-              {/* Right: Description */}
+              {/* Right: Description & Stack Tags */}
               <div className="md:col-span-5">
                 <p className="text-sm sm:text-base text-[#525252] leading-relaxed">
                   {exp.description}
                 </p>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {exp.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 rounded-none border border-black/20 bg-white text-[10px] font-medium uppercase tracking-[0.05em] leading-none text-[#0c0c0c]/85"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           ))}

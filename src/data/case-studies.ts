@@ -133,7 +133,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
           id: "divorcex-calendar",
           label: "02 · Shared Calendar & Logs",
           aspect: "4/3",
-          image: "/images/work/showcase/divorcex-card.png",
+          image: "/images/work/showcase/divorcex-card.webp",
           prompt:
             "Clean high-resolution UI close-up of a minimalist shared monthly calendar and incident log interface on off-white #faf9f6 surface, crisp Tailwind CSS grid, subtle color-coded tags",
         },
@@ -141,7 +141,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
           id: "divorcex-library",
           label: "03 · Shared UI Component Library",
           aspect: "4/3",
-          image: "/images/work/divorcex.webp",
+          image: "/images/case-studies/divorcex-editorial.webp",
           prompt:
             "Minimalist design system showcase grid on light neutral background showing reusable modal, alert, form, and MessageX composer UI components with clean documentation labels",
         },
@@ -156,67 +156,296 @@ export const caseStudies: Record<string, CaseStudyData> = {
       },
     },
   },
-  insyd: {
-    slug: "insyd",
-    subtitle: "Crafting accessible Next.js pages for an AEC & architecture professional community",
-    scope: "Next.js, Accessible Layouts, Motion",
-    role: "Frontend Developer",
-    client: "Insyd",
-    year: "2024",
+  sm92: {
+    slug: "sm92",
+    subtitle: "Custom WordPress flagship for a digital-first marketing agency in Manchester",
+    scope: "Custom WordPress Theme, Gutenberg, Motion",
+    role: "Senior Frontend & UI Developer (ManekTech)",
+    client: "SM92",
+    year: "2026",
     overview: [
-      "Insyd is a dedicated professional social network and community platform built for architects and professionals across the Architecture, Engineering, and Construction (AEC) industry.",
-      "I developed responsive Next.js frontend pages, accessible layout structures, and smooth scroll-triggered transitions tailored to showcase architectural work and community discussions.",
+      "SM92 is an independent digital-first marketing agency based in Manchester, UK, partnering with brands across automotive, home services, and healthcare including Aston Martin, Molly Maid, Porthaven, and Visiting Angels.",
+      "Built at ManekTech, the site pairs a bold monochrome editorial aesthetic with a custom WordPress theme, reusable Gutenberg blocks, Bootstrap grids, Swiper carousels, and AOS scroll choreography.",
     ],
     challenge: [
-      "Architecture and design professionals expect crisp visual presentation, strong typographic hierarchy, and zero layout clutter—while mobile users on-site need fast initial page loads.",
-      "Interactive community feeds and landing sections also needed to meet strict accessibility standards for keyboard navigation and color contrast.",
+      "An agency site needs strong typographic presence, live Manchester details (time/weather), full-bleed hero video, and rich case study storytelling—without letting large media or animations stall mobile rendering.",
+      "Internal teams also needed modular Gutenberg blocks to publish new client stories and service pages consistently without developer intervention.",
     ],
     approach: [
-      "I built semantic Next.js page templates with clean grid proportions, accessible contrast ratios, and responsive image handling so project showcases stay sharp across viewports.",
-      "Subtle AOS scroll transitions were tuned to reinforce reading flow without delaying interaction or hurting Core Web Vitals.",
+      "I structured custom WordPress templates and flexible Gutenberg block patterns anchored to SM92's high-contrast black, white, and charcoal design system.",
+      "Swiper sliders and AOS reveals were tuned across responsive breakpoints alongside CookieYes compliance and clean semantic markup.",
     ],
     outcome: [
-      "Delivered fast-rendering, accessible Next.js pages that gave the AEC community platform a polished editorial feel across desktop and mobile devices.",
+      "Delivered a sharp, agency-grade custom WordPress platform with modular case-study blocks, fluid motion, and consistent desktop-to-mobile typography.",
     ],
     outcomes: [
-      { metric: "95+", label: "PageSpeed score" },
-      { metric: "WCAG", label: "AA compliant" },
-      { metric: "SSR", label: "Fast initial paint" },
+      { metric: "Custom", label: "WordPress theme" },
+      { metric: "Gutenberg", label: "Modular block system" },
+      { metric: "100%", label: "Responsive layouts" },
     ],
     visuals: {
       hero: {
-        id: "insyd-hero",
-        label: "01 · Hero Web Experience",
+        id: "sm92-hero",
+        label: "01 · Agency Flagship Preview",
         aspect: "16/9",
-        image: "/images/work/showcase/insyd.webp",
-        prompt:
-          "Warm editorial photography of a laptop on natural oak desk showing an architecture and AEC community platform website with minimalist project cards, clean typography, and soft architectural daylight shadows",
+        image: "/images/work/showcase/sm92.webp",
+        prompt: "Minimalist studio mockup of SM92 monochrome digital agency website on dark basalt stone",
       },
       gallery: [
         {
-          id: "insyd-typography",
-          label: "02 · Architectural Feed & Contrast",
+          id: "sm92-blocks",
+          label: "02 · Case Study Grid & Typography",
           aspect: "4/3",
-          image: "/images/work/showcase/insyd-card.png",
-          prompt:
-            "Minimalist web UI layout showcase featuring architecture portfolio cards, accessible typography hierarchy, and clean neutral palette on off-white canvas",
+          image: "/images/work/showcase/sm92.webp",
+          prompt: "Close-up editorial layout of monochrome agency work grid and bold grotesque headings",
         },
         {
-          id: "insyd-mobile",
-          label: "03 · Mobile Community Flow",
+          id: "sm92-mobile",
+          label: "03 · Responsive Navigation & Motion",
           aspect: "4/3",
-          image: "/images/work/insyd.webp",
-          prompt:
-            "Minimal smartphone mockup on travertine surface displaying mobile architecture community feed and project discussion cards, natural daylight",
+          image: "/images/work/showcase/sm92.webp",
+          prompt: "Responsive mobile and tablet views of SM92 agency case study templates",
         },
       ],
       showcase: {
-        id: "insyd-showcase",
-        label: "04 · Responsive Page System",
+        id: "sm92-showcase",
+        label: "04 · Full Editorial System",
         aspect: "16/10",
-        image: "/images/work/showcase/insyd.webp",
-        prompt:
-          "Clean multi-screen showcase of Next.js AEC community and showcase pages arranged in an editorial grid on warm off-white surface",
+        image: "/images/work/showcase/sm92.webp",
+        prompt: "Wide editorial showcase of SM92 custom WordPress templates",
+      },
+    },
+  },
+  dustwun: {
+    slug: "dustwun",
+    subtitle: "Minimalist WordPress presence for a Los Angeles bespoke private security firm",
+    scope: "Custom WordPress Theme, Gutenberg, Gravity Forms",
+    role: "Senior Frontend & UI Developer (ManekTech)",
+    client: "DUSTWUN",
+    year: "2026",
+    overview: [
+      "DUSTWUN delivers bespoke private security and risk-management solutions designed to protect clients while preserving normal operations, anchored by a restrained Los Angeles monochrome brand identity.",
+      "Built at ManekTech with a custom WordPress theme, modular Gutenberg blocks, Gravity Forms inquiry flows, Swiper carousels, and AOS scroll animations.",
+    ],
+    challenge: [
+      "Private security brands demand quiet authority—generous dark breathing room, precise typography, discreet coordinate details, and a frictionless consultation form without loud marketing clutter.",
+    ],
+    approach: [
+      "I engineered a sharp matte-black and white custom WordPress theme with reusable Gutenberg sections and a styled Gravity Forms inquiry flow matching the orbital theme.",
+      "Subtle AOS reveals and responsive Swiper modules keep the experience deliberate across desktop, tablet, and mobile screens.",
+    ],
+    outcome: [
+      "Shipped a poised, ultra-minimal WordPress platform with discreet lead capture and clean CMS editability.",
+    ],
+    outcomes: [
+      { metric: "Custom", label: "WordPress theme" },
+      { metric: "Forms", label: "Gravity Forms flow" },
+      { metric: "100%", label: "Responsive UI" },
+    ],
+    visuals: {
+      hero: {
+        id: "dustwun-hero",
+        label: "01 · Monochrome Hero Preview",
+        aspect: "16/9",
+        image: "/images/work/showcase/dustwun.webp",
+        prompt: "Moody minimalist studio mockup of DUSTWUN monochrome private security website",
+      },
+      gallery: [
+        {
+          id: "dustwun-typography",
+          label: "02 · Swiss Type & Contrast",
+          aspect: "4/3",
+          image: "/images/work/showcase/dustwun.webp",
+          prompt: "Detail view of DUSTWUN monochrome grid and coordinate readout",
+        },
+        {
+          id: "dustwun-mobile",
+          label: "03 · Mobile Consultation Flow",
+          aspect: "4/3",
+          image: "/images/work/showcase/dustwun.webp",
+          prompt: "Mobile and desktop view of DUSTWUN consultation experience",
+        },
+      ],
+      showcase: {
+        id: "dustwun-showcase",
+        label: "04 · Complete Platform System",
+        aspect: "16/10",
+        image: "/images/work/showcase/dustwun.webp",
+        prompt: "Wide presentation of DUSTWUN custom WordPress website",
+      },
+    },
+  },
+  aciesinternational: {
+    slug: "aciesinternational",
+    subtitle: "Prestigious WordPress platform for global executive protection and intelligence",
+    scope: "Custom WordPress Theme, Gutenberg, Bootstrap",
+    role: "Senior Frontend & UI Developer (ManekTech)",
+    client: "Acies International",
+    year: "2026",
+    overview: [
+      "Acies International is a Netherlands-based private security and risk consultancy (ND6046) operating worldwide across Executive Protection, Strategic Intelligence, and Global Operations including maritime security and crisis response.",
+      "Built at ManekTech with a custom WordPress theme, Gutenberg blocks, Bootstrap responsive grids, Swiper v11 sliders, and AOS scroll choreography in deep forest green, warm cream, and espresso charcoal.",
+    ],
+    challenge: [
+      "Balancing strict institutional credibility (Dutch Ministry of Justice & Security registration) with refined editorial warmth required crisp alignment, calm pacing, and strong mobile readability.",
+    ],
+    approach: [
+      "I built reusable Gutenberg-powered WordPress templates on a Bootstrap grid with structured service columns, clean Montserrat typography, Yoast SEO markup, and CookieYes consent integration.",
+    ],
+    outcome: [
+      "Delivered a cohesive, CMS-editable WordPress flagship that communicates global operational trust across every viewport.",
+    ],
+    outcomes: [
+      { metric: "3", label: "Global service divisions" },
+      { metric: "SEO", label: "Yoast structured markup" },
+      { metric: "Custom", label: "Gutenberg theme" },
+    ],
+    visuals: {
+      hero: {
+        id: "acies-hero",
+        label: "01 · Executive Security Preview",
+        aspect: "16/9",
+        image: "/images/work/showcase/aciesinternational.webp",
+        prompt: "Studio mockup of Acies International forest green and cream security website on travertine",
+      },
+      gallery: [
+        {
+          id: "acies-divisions",
+          label: "02 · Service Division Grid",
+          aspect: "4/3",
+          image: "/images/work/showcase/aciesinternational.webp",
+          prompt: "Three-column Executive Protection, Strategic Intelligence, and Global Operations cards",
+        },
+        {
+          id: "acies-tablet",
+          label: "03 · Tablet & Mobile Templates",
+          aspect: "4/3",
+          image: "/images/work/showcase/aciesinternational.webp",
+          prompt: "Tablet and laptop responsive layouts for Acies International",
+        },
+      ],
+      showcase: {
+        id: "acies-showcase",
+        label: "04 · Multi-Page Security System",
+        aspect: "16/10",
+        image: "/images/work/showcase/aciesinternational.webp",
+        prompt: "Wide showcase of Acies International custom WordPress pages",
+      },
+    },
+  },
+  goodfellowfarms: {
+    slug: "goodfellowfarms",
+    subtitle: "Warm editorial WordPress site for a Bahamas farm, restaurant, and yacht provisioner",
+    scope: "Custom WordPress Theme, Gutenberg, Bootstrap",
+    role: "Senior Frontend & UI Developer (ManekTech)",
+    client: "Goodfellow Farms",
+    year: "2026",
+    overview: [
+      "Goodfellow Farms is a farm-to-table restaurant, food store, and yacht provisioning agribusiness in western New Providence (Nassau), The Bahamas, serving nearby communities including Lyford Cay, Albany, and Old Fort Bay.",
+      "Built at ManekTech using a custom WordPress theme, Gutenberg blocks, Bootstrap grids, Swiper sliders, AOS reveals, and Select2 form styling.",
+    ],
+    challenge: [
+      "Bringing three distinct offerings—The Restaurant, Farm Store, and Yacht Provisioning—under one warm, cohesive visual system without crowding produce photography or mobile inquiry flows.",
+    ],
+    approach: [
+      "I crafted modular WordPress templates around the client's warm cream, forest green, olive sage, and terracotta palette with clean three-column cards, crisp typographic hierarchy, and Yoast SEO foundations.",
+    ],
+    outcome: [
+      "Launched a welcoming, fast-navigating custom WordPress experience that spotlights fresh local produce and streamlines inquiries across desktop and mobile.",
+    ],
+    outcomes: [
+      { metric: "3", label: "Integrated offerings" },
+      { metric: "Custom", label: "Gutenberg theme" },
+      { metric: "100%", label: "Responsive design" },
+    ],
+    visuals: {
+      hero: {
+        id: "goodfellow-hero",
+        label: "01 · Farm-to-Table Preview",
+        aspect: "16/9",
+        image: "/images/work/showcase/goodfellowfarms.webp",
+        prompt: "Warm sunlit studio mockup of Goodfellow Farms website on limestone and linen",
+      },
+      gallery: [
+        {
+          id: "goodfellow-grid",
+          label: "02 · Offerings Grid & Palette",
+          aspect: "4/3",
+          image: "/images/work/showcase/goodfellowfarms.webp",
+          prompt: "Detail view of Restaurant, Farm Store, and Yacht Provisioning sections",
+        },
+        {
+          id: "goodfellow-mobile",
+          label: "03 · Responsive Store & Dining",
+          aspect: "4/3",
+          image: "/images/work/showcase/goodfellowfarms.webp",
+          prompt: "Mobile-friendly produce showcase and provisioning inquiry layout",
+        },
+      ],
+      showcase: {
+        id: "goodfellow-showcase",
+        label: "04 · Complete Editorial System",
+        aspect: "16/10",
+        image: "/images/work/showcase/goodfellowfarms.webp",
+        prompt: "Wide editorial view of Goodfellow Farms custom WordPress website",
+      },
+    },
+  },
+  spindelsanera: {
+    slug: "spindelsanera",
+    subtitle: "High-clarity Scandinavian service website with fixed-price villa packages",
+    scope: "Responsive Frontend, Bootstrap, Swiper, AOS",
+    role: "Senior Frontend & UI Developer (ManekTech)",
+    client: "Spindelsanera (Ecotera AB)",
+    year: "2026",
+    overview: [
+      "Spindelsanera (operated by Ecotera AB) provides exterior spider, egg-sac, and cobweb removal across Skåne, Blekinge, and Halland in Sweden—highlighting transparent fixed-price villa packages and neighborhood discounts.",
+      "Built at ManekTech with vibrant magenta, blush pink, and charcoal brand styling on responsive Bootstrap grids, Swiper carousels, AOS scroll animations, and CookieConsent v3 integration.",
+    ],
+    challenge: [
+      "Homeowners want immediate pricing clarity, trust cues, and a prominent booking action right above the fold—especially on mobile devices—while keeping the bright magenta palette crisp and readable.",
+    ],
+    approach: [
+      "I built high-contrast pricing cards, streamlined Swedish navigation, and lightweight motion reveals so visitors can review villa packages, add-ons, and contact numbers effortlessly.",
+    ],
+    outcome: [
+      "Shipped a fast, approachable service website built around clear fixed-price conversion cues and clean cross-device responsiveness.",
+    ],
+    outcomes: [
+      { metric: "3", label: "Swedish regions served" },
+      { metric: "Clear", label: "Fixed-price UX" },
+      { metric: "100%", label: "Responsive grid" },
+    ],
+    visuals: {
+      hero: {
+        id: "spindelsanera-hero",
+        label: "01 · Service Landing Preview",
+        aspect: "16/9",
+        image: "/images/work/showcase/spindelsanera.webp",
+        prompt: "Bright Scandinavian studio mockup of Spindelsanera website with magenta accents and villa photo",
+      },
+      gallery: [
+        {
+          id: "spindelsanera-pricing",
+          label: "02 · Fixed-Price Package Card",
+          aspect: "4/3",
+          image: "/images/work/showcase/spindelsanera.webp",
+          prompt: "Detail view of Villapaket pricing card and CTA hierarchy",
+        },
+        {
+          id: "spindelsanera-responsive",
+          label: "03 · Responsive Service Flow",
+          aspect: "4/3",
+          image: "/images/work/showcase/spindelsanera.webp",
+          prompt: "Responsive layouts across desktop and mobile devices",
+        },
+      ],
+      showcase: {
+        id: "spindelsanera-showcase",
+        label: "04 · Complete Landing Experience",
+        aspect: "16/10",
+        image: "/images/work/showcase/spindelsanera.webp",
+        prompt: "Wide showcase of Spindelsanera website design",
       },
     },
   },
@@ -325,7 +554,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
           id: "modenx-motion",
           label: "02 · Interactive Feature Sections",
           aspect: "4/3",
-          image: "/images/work/showcase/modenx-card.png",
+          image: "/images/work/showcase/modenx-card.webp",
           prompt:
             "Clean UI showcase of interactive retail footfall intelligence and store associate alert workflow cards on warm off-white background, minimalist vector accents",
         },
@@ -345,70 +574,6 @@ export const caseStudies: Record<string, CaseStudyData> = {
         image: "/images/work/showcase/modenx.webp",
         prompt:
           "Wide editorial grid displaying 4 responsive retail technology web pages on neutral light gray backdrop",
-      },
-    },
-  },
-  theomkargroup: {
-    slug: "theomkargroup",
-    subtitle: "Crafting a responsive WordPress flagship for industrial infrastructure and precast solutions",
-    scope: "WordPress, GSAP, Bootstrap",
-    role: "UI & WordPress Developer",
-    client: "The Omkar Group",
-    year: "2023",
-    overview: [
-      "The Omkar Group is an ISO 9001:2015 certified industrial and infrastructure group headquartered in Kolkata, specializing in manufacturing precast concrete construction products, fly ash bricks, designer tiles, and kerb stones.",
-      "I developed responsive WordPress templates using Bootstrap grids, jQuery, GSAP, and AOS animations to showcase their product catalog and infrastructure divisions cleanly.",
-    ],
-    challenge: [
-      "Presenting a broad catalog of industrial construction products alongside corporate credentials required clear categorization and fast image loading across desktop and mobile.",
-      "Scroll and entrance animations needed to feel deliberate and smooth without introducing layout shifts or sluggish scrolling.",
-    ],
-    approach: [
-      "I built structured WordPress page templates on a Bootstrap grid with modular product showcase blocks, pairing GSAP choreography with lightweight AOS scroll reveals.",
-      "Clean semantic markup and responsive image sizing kept product galleries sharp while preserving fast page loads.",
-    ],
-    outcome: [
-      "Shipped a responsive, SEO-structured WordPress flagship that presents The Omkar Group's industrial divisions and construction product lines with smooth motion.",
-    ],
-    outcomes: [
-      { metric: "GSAP", label: "Smooth transitions" },
-      { metric: "SEO", label: "Structured markup" },
-      { metric: "100%", label: "Responsive grid" },
-    ],
-    visuals: {
-      hero: {
-        id: "omkar-hero",
-        label: "01 · Corporate Flagship Preview",
-        aspect: "16/9",
-        image: "/images/work/showcase/theomkargroup.webp",
-        prompt:
-          "Architectural studio shot of a laptop on raw concrete table displaying an industrial construction and precast concrete products website with clean grid photography",
-      },
-      gallery: [
-        {
-          id: "omkar-projects",
-          label: "02 · Product Catalog & Divisions",
-          aspect: "4/3",
-          image: "/images/work/theomkargroup.webp",
-          prompt:
-            "Minimalist industrial web UI displaying precast concrete products, designer pavers, and infrastructure division cards with clean editorial typography on off-white canvas",
-        },
-        {
-          id: "omkar-mobile",
-          label: "03 · Mobile Catalog & Inquiry",
-          aspect: "4/3",
-          image: "/images/work/showcase/theomkargroup.webp",
-          prompt:
-            "Minimalist smartphone on warm sandstone displaying industrial construction product detail page and quick quote inquiry interface",
-        },
-      ],
-      showcase: {
-        id: "omkar-showcase",
-        label: "04 · Multi-Page Corporate System",
-        aspect: "16/10",
-        image: "/images/work/showcase/theomkargroup.webp",
-        prompt:
-          "Wide architectural presentation of industrial infrastructure web pages and product gallery layouts arranged cleanly on warm stone surface",
       },
     },
   },

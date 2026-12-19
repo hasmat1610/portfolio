@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:is(.dark *));
-
 @layer base {
   html,
   body {
@@ -20,33 +18,7 @@
 }
 
 @theme {
-  --color-primary: #2b7fff;
-  --color-gradient: linear-gradient(180deg, var(--color-primary) -11.11%, #6e25ed);
-  --color-secondary: #868686;
-  --color-softGray: #F0F0F0;
-  --color-mistGray: #D7DCDD;
-  --color-gray: #C0D8E0;
-
   --breakpoint-xs: 425px;
-}
-
-@layer utilities {
-  .container {
-    @apply w-full max-w-[1800px] mx-auto mt-0 mb-0 py-0 sm:px-7 px-5;
-  }
-
-  .label {
-    @apply text-secondary text-sm font-normal;
-  }
-
-  .input {
-    @apply w-full border-b border-gray focus:border-primary focus:outline-none py-2;
-  }
-
-  /* Content-visibility helper disabled for ScrollTrigger compatibility */
-  .cv {
-    content-visibility: visible;
-  }
 }
 
 @layer base {
@@ -80,50 +52,12 @@
 }
 
 @layer components {
-  .button::before {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 0%;
-    background-color: #2b7fff;
-    transition: height 0.3s ease;
-    z-index: 0;
-  }
-
-  .button:hover::before {
-    height: 100%;
-  }
-
-  .wave {
-    animation-name: wave-animation;
-    animation-duration: 2.5s;
-    animation-iteration-count: infinite;
-    transform-origin: 70% 70%;
-    display: inline-block;
-  }
-
-  .hero-button-gradient {
-    box-shadow: inset 0 -3px 10px 0 #00000040;
-    background: linear-gradient(180deg, var(--color-primary) -11.11%, #6e25ed);
-  }
-
-  .hero-subtitle-gradient {
-    background: linear-gradient(180deg, #777, #333);
-    transition: box-shadow .45s cubic-bezier(.6, .6, 0, 1);
-  }
-
   .animate-hero-marquee {
     animation: hero-marquee 28s linear infinite;
   }
 
   .animate-hero-marquee:hover {
     animation-play-state: paused;
-  }
-
-  .animate-portrait-float {
-    animation: portrait-float 6s ease-in-out infinite;
   }
 }
 
@@ -136,47 +70,79 @@
   }
 }
 
-@keyframes portrait-float {
-  0%,
-  100% {
-    transform: translateY(0px) scale(1);
+.v2-serif {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+}
+
+.v2-mono {
+  font-family: var(--font-space-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.v2-card-lift {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.25s ease, box-shadow 0.35s ease;
+}
+
+.v2-card-lift:hover {
+  transform: translateY(-6px);
+  border-color: rgba(217, 72, 28, 0.45);
+  box-shadow: 0 32px 56px -30px rgba(217, 72, 28, 0.38);
+}
+
+@keyframes hm-cloud-drift {
+  0% {
+    transform: translateX(-220px);
   }
-  50% {
-    transform: translateY(-7px) scale(1.015);
+  100% {
+    transform: translateX(calc(100vw + 240px));
   }
 }
 
-@keyframes wave-animation {
-  0% {
-    transform: rotate(0.0deg)
-  }
+.hm-cloud-drift {
+  animation-name: hm-cloud-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
 
-  10% {
-    transform: rotate(14.0deg)
-  }
-
-  20% {
-    transform: rotate(-8.0deg)
-  }
-
-  30% {
-    transform: rotate(14.0deg)
-  }
-
-  40% {
-    transform: rotate(-4.0deg)
-  }
-
-  50% {
-    transform: rotate(10.0deg)
-  }
-
-  60% {
-    transform: rotate(0.0deg)
-  }
-
+@keyframes hm-kite-sway {
+  0%,
   100% {
-    transform: rotate(0.0deg)
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(8px, -10px, 0) rotate(2.5deg);
+  }
+}
+
+.hm-kite-sway {
+  animation: hm-kite-sway 7.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes hm-water-shimmer {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateX(18px);
+    opacity: 0.78;
+  }
+}
+
+.hm-water-shimmer {
+  animation: hm-water-shimmer 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -218,8 +184,4 @@
     break-before: page;
     page-break-before: always;
   }
-}
-
-a, button {
-  transition: all 0.3s;
 }

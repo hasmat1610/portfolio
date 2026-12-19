@@ -25,10 +25,17 @@ export const SmoothScroll = () => {
       lenis.raf(time * 1000);
     };
 
+    const onRouteChanged = () => {
+      lenis.scrollTo(0, { immediate: true });
+      window.setTimeout(() => ScrollTrigger.refresh(), 120);
+    };
+
+    window.addEventListener("portfolio:route-changed", onRouteChanged);
     gsap.ticker.add(update);
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      window.removeEventListener("portfolio:route-changed", onRouteChanged);
       gsap.ticker.remove(update);
       lenis.destroy();
     };

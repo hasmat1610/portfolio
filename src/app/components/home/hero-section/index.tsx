@@ -1,63 +1,67 @@
 "use client";
 
 import gsap from "gsap";
-import { ArrowDownRight, ArrowUpRight, FileText } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, FileText, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { workData } from "@/data/work-data";
 import { TechLogo } from "../../shared/tech-logo";
 import { RollingText } from "../../shared/rolling-text";
 import { ImageWithLoader } from "../../shared/image-with-loader";
 import { HeroCanvas } from "./hero-canvas";
 
-const PILL_TAGS_TOP = [{ label: "UI ENGINEERING", slideIndex: 0 }];
+const PILL_TAGS_TOP = [
+  { label: "UI ENGINEERING", slideIndex: 0, filter: "all" as const },
+];
 const PILL_TAGS_BOTTOM = [
-  { label: "REACT.JS & NEXT.JS", slideIndex: 2 },
-  { label: "WORDPRESS", slideIndex: 1 },
+  { label: "REACT.JS & NEXT.JS", slideIndex: 1, filter: "react" as const },
+  { label: "WORDPRESS", slideIndex: 2, filter: "wordpress" as const },
 ];
 
-const PORTFOLIO_REEL_IMAGES = [
-  { src: "/images/work/showcase/insyd.webp", alt: "Insyd portfolio project", title: "Insyd" },
-  { src: "/images/work/showcase/modenx.webp", alt: "ModenX portfolio project", title: "ModenX" },
-  { src: "/images/work/showcase/divorcex.webp", alt: "DivorceX portfolio project", title: "DivorceX" },
-  { src: "/images/work/showcase/collegeease.webp", alt: "CollegeEase portfolio project", title: "CollegeEase" },
-  { src: "/images/work/showcase/mukandsumi.webp", alt: "MukandSumi portfolio project", title: "MukandSumi" },
-  { src: "/images/work/showcase/theomkargroup.webp", alt: "The Omkar Group portfolio project", title: "The Omkar Group" },
-];
+const PORTFOLIO_REEL_IMAGES = workData.map((w) => ({
+  src: w.image,
+  alt: `${w.title} portfolio project`,
+  title: w.title,
+}));
+
+type SkillsTabKey = "react" | "wordpress" | "ui";
 
 type TechItem = {
   name: string;
   icon?: string;
   slug?: string;
+  tab: SkillsTabKey;
 };
 
 const CORE_TECH_STACK: TechItem[] = [
-  { name: "React.js", icon: "/images/home/education-skill/react-icon.svg" },
-  { name: "Next.js", icon: "/images/home/education-skill/next-icon.svg" },
-  { name: "TypeScript", slug: "typescript" },
-  { name: "Astro", slug: "astro" },
-  { name: "Tailwind CSS", icon: "/images/home/education-skill/tailwind-icon.svg" },
-  { name: "GSAP", slug: "gsap" },
-  { name: "Framer Motion", icon: "/images/home/education-skill/framer-icon.svg" },
-  { name: "shadcn/ui", slug: "shadcnui" },
-  { name: "TanStack Query", slug: "reactquery" },
-  { name: "Three.js", slug: "threedotjs" },
-  { name: "WordPress", icon: "/images/home/education-skill/wordpress-icon.svg" },
-  { name: "WooCommerce", slug: "woocommerce" },
-  { name: "Figma", icon: "/images/home/education-skill/figma-icon.svg" },
-  { name: "SCSS", icon: "/images/home/education-skill/sass-icon.svg" },
+  { name: "React.js", icon: "/images/home/education-skill/react-icon.svg", tab: "react" },
+  { name: "Next.js", icon: "/images/home/education-skill/next-icon.svg", tab: "react" },
+  { name: "TypeScript", slug: "typescript", tab: "react" },
+  { name: "Astro", slug: "astro", tab: "react" },
+  { name: "Tailwind CSS", icon: "/images/home/education-skill/tailwind-icon.svg", tab: "ui" },
+  { name: "GSAP", slug: "gsap", tab: "ui" },
+  { name: "Framer Motion", icon: "/images/home/education-skill/framer-icon.svg", tab: "ui" },
+  { name: "shadcn/ui", slug: "shadcnui", tab: "react" },
+  { name: "TanStack Query", slug: "reactquery", tab: "react" },
+  { name: "Three.js", slug: "threedotjs", tab: "ui" },
+  { name: "WordPress", icon: "/images/home/education-skill/wordpress-icon.svg", tab: "wordpress" },
+  { name: "WooCommerce", slug: "woocommerce", tab: "wordpress" },
+  { name: "Figma", icon: "/images/home/education-skill/figma-icon.svg", tab: "ui" },
+  { name: "SCSS", icon: "/images/home/education-skill/sass-icon.svg", tab: "ui" },
 ];
 
 const HeroSection = () => {
   const heroRef = useRef<HTMLElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [isReelHovered, setIsReelHovered] = useState(false);
   const [isReelPaused, setIsReelPaused] = useState(false);
 
   useEffect(() => {
-    if (isReelPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (isReelHovered || isReelPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const interval = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % PORTFOLIO_REEL_IMAGES.length);
-    }, 400);
+    }, 650);
     return () => clearInterval(interval);
-  }, [isReelPaused]);
+  }, [isReelHovered, isReelPaused]);
 
   useEffect(() => {
     const el = heroRef.current;
@@ -105,6 +109,16 @@ const HeroSection = () => {
     window.scrollTo({ top: y, behavior: "smooth" });
   };
 
+  const handlePillClick = (filter: "all" | "react" | "wordpress") => {
+    window.dispatchEvent(new CustomEvent("portfolio:filter-works", { detail: filter }));
+    scrollToSection("works");
+  };
+
+  const handleTechClick = (tab: SkillsTabKey) => {
+    window.dispatchEvent(new CustomEvent("portfolio:select-skills-tab", { detail: tab }));
+    scrollToSection("education");
+  };
+
   return (
     <section
       ref={heroRef}
@@ -128,11 +142,11 @@ const HeroSection = () => {
                       key={tag.label}
                       type="button"
                       onMouseEnter={() => {
-                        setIsReelPaused(true);
+                        setIsReelHovered(true);
                         setActiveSlide(tag.slideIndex);
                       }}
-                      onMouseLeave={() => setIsReelPaused(false)}
-                      onClick={() => scrollToSection("works")}
+                      onMouseLeave={() => setIsReelHovered(false)}
+                      onClick={() => handlePillClick(tag.filter)}
                       className="px-2.5 py-[3px] rounded-none border border-black/45 text-[9px] md:text-[10px] font-medium tracking-[0.04em] uppercase leading-none text-[#0c0c0c] hover:bg-[#0c0c0c] hover:text-white hover:border-[#0c0c0c] transition-colors cursor-pointer"
                     >
                       {tag.label}
@@ -145,11 +159,11 @@ const HeroSection = () => {
                       key={tag.label}
                       type="button"
                       onMouseEnter={() => {
-                        setIsReelPaused(true);
+                        setIsReelHovered(true);
                         setActiveSlide(tag.slideIndex);
                       }}
-                      onMouseLeave={() => setIsReelPaused(false)}
-                      onClick={() => scrollToSection("works")}
+                      onMouseLeave={() => setIsReelHovered(false)}
+                      onClick={() => handlePillClick(tag.filter)}
                       className="px-2.5 py-[3px] rounded-none border border-black/45 text-[9px] md:text-[10px] font-medium tracking-[0.04em] uppercase leading-none text-[#0c0c0c] hover:bg-[#0c0c0c] hover:text-white hover:border-[#0c0c0c] transition-colors cursor-pointer"
                     >
                       {tag.label}
@@ -162,42 +176,57 @@ const HeroSection = () => {
             {/* Line 2: interfaces + Inline Portfolio Reel + people */}
             <span className="hero-reveal inline-flex items-center justify-center gap-2 sm:gap-4 md:gap-5 mt-1 md:mt-1.5">
               <span>interfaces</span>
-              <button
-                type="button"
-                onClick={() => scrollToSection("works")}
-                onMouseEnter={() => setIsReelPaused(true)}
-                onMouseLeave={() => setIsReelPaused(false)}
-                aria-label={`View ${PORTFOLIO_REEL_IMAGES[activeSlide].title} and latest works`}
-                className="group/reel relative inline-block w-[72px] h-[44px] sm:w-[155px] sm:h-[90px] md:w-[196px] md:h-[112px] lg:w-[224px] lg:h-[126px] rounded-none overflow-hidden bg-[#141414] shadow-[0_12px_30px_-14px_rgba(0,0,0,0.35)] shrink-0 align-middle cursor-pointer transition-transform duration-300 hover:scale-[1.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4d1c]"
-              >
-                {PORTFOLIO_REEL_IMAGES.map((item, idx) => {
-                  const isActive = idx === activeSlide;
-                  return (
-                    <div
-                      key={item.src}
-                      className={`absolute inset-0 transition-opacity duration-250 ease-out ${
-                        isActive ? "opacity-100" : "opacity-0"
-                      }`}
-                    >
-                      <ImageWithLoader
-                        src={item.src}
-                        alt={item.alt}
-                        fallbackLabel={item.title}
-                        fill
-                        sizes="(max-width: 640px) 72px, (max-width: 768px) 155px, 224px"
-                        priority={idx === 0}
-                        className="object-cover"
-                      />
-                    </div>
-                  );
-                })}
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover/reel:opacity-100 transition-opacity duration-200 flex items-end justify-between px-2.5 pb-1.5">
-                  <span className="text-[10px] font-semibold tracking-normal text-white truncate">
-                    {PORTFOLIO_REEL_IMAGES[activeSlide].title}
+              <span className="group/reel relative inline-block w-[72px] h-[44px] sm:w-[155px] sm:h-[90px] md:w-[196px] md:h-[112px] lg:w-[224px] lg:h-[126px] shrink-0 align-middle">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("works")}
+                  onMouseEnter={() => setIsReelHovered(true)}
+                  onMouseLeave={() => setIsReelHovered(false)}
+                  aria-label={`View ${PORTFOLIO_REEL_IMAGES[activeSlide].title} and latest works`}
+                  className="relative block w-full h-full rounded-none overflow-hidden bg-[#141414] shadow-[0_12px_30px_-14px_rgba(0,0,0,0.35)] cursor-pointer transition-transform duration-300 group-hover/reel:scale-[1.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4d1c]"
+                >
+                  {PORTFOLIO_REEL_IMAGES.map((item, idx) => {
+                    const isActive = idx === activeSlide;
+                    return (
+                      <div
+                        key={item.src}
+                        className={`absolute inset-0 transition-opacity duration-250 ease-out ${
+                          isActive ? "opacity-100" : "opacity-0"
+                        }`}
+                      >
+                        <ImageWithLoader
+                          src={item.src}
+                          alt={item.alt}
+                          fallbackLabel={item.title}
+                          fill
+                          sizes="(max-width: 640px) 72px, (max-width: 768px) 155px, 224px"
+                          priority={idx === 0}
+                          className="object-cover"
+                        />
+                      </div>
+                    );
+                  })}
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover/reel:opacity-100 transition-opacity duration-200 flex items-end justify-between px-2.5 pb-1.5">
+                    <span className="text-[10px] font-semibold tracking-normal text-white truncate">
+                      {PORTFOLIO_REEL_IMAGES[activeSlide].title}
+                    </span>
+                    <ArrowUpRight className="w-3 h-3 text-[#ff4d1c] shrink-0" aria-hidden="true" />
                   </span>
-                  <ArrowUpRight className="w-3 h-3 text-[#ff4d1c] shrink-0" aria-hidden="true" />
-                </span>
-              </button>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsReelPaused((prev) => !prev)}
+                  aria-label={isReelPaused ? "Play project preview reel" : "Pause project preview reel"}
+                  aria-pressed={isReelPaused}
+                  className="hidden sm:inline-flex items-center justify-center w-6 h-6 bg-[#0c0c0c]/75 hover:bg-[#0c0c0c] text-white absolute top-1.5 right-1.5 z-10 opacity-0 group-hover/reel:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4d1c]"
+                >
+                  {isReelPaused ? (
+                    <Play className="w-3 h-3" aria-hidden="true" />
+                  ) : (
+                    <Pause className="w-3 h-3" aria-hidden="true" />
+                  )}
+                </button>
+              </span>
               <span>people</span>
             </span>
 
@@ -334,7 +363,7 @@ const HeroSection = () => {
                     <button
                       key={`${dup}-${item.name}`}
                       type="button"
-                      onClick={() => scrollToSection("education")}
+                      onClick={() => handleTechClick(item.tab)}
                       className="inline-flex items-center gap-2 shrink-0 opacity-75 hover:opacity-100 text-[#0c0c0c] transition-opacity cursor-pointer focus:outline-none"
                     >
                       <TechLogo

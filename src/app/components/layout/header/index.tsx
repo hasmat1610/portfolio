@@ -11,15 +11,15 @@ const Header = () => {
   const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [headerHeight, setHeaderHeight] = useState(0);
-  const [surface, setSurface] = useState<"light" | "dark" | "blue">("light");
+  const [isOverDark, setIsOverDark] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
-
-  const isOverDark = surface !== "light";
 
   const menuItems = [
     { id: "works", label: "Works" },
     { id: "about", label: "About" },
+    { id: "process", label: "Process" },
+    { id: "ai-canvas", label: "AI" },
     { id: "experience", label: "Experience" },
     { id: "education", label: "Skills" },
     { id: "contact", label: "Contact" },
@@ -38,27 +38,25 @@ const Header = () => {
       const processEl = document.getElementById("process");
       const contactEl = document.getElementById("contact");
 
-      if (contactEl) {
-        const rect = contactEl.getBoundingClientRect();
-        if (rect.top <= midHeaderY && rect.bottom >= midHeaderY) {
-          setSurface("blue");
-        } else if (processEl) {
-          const pRect = processEl.getBoundingClientRect();
-          setSurface(pRect.top <= midHeaderY && pRect.bottom >= midHeaderY ? "dark" : "light");
-        } else {
-          setSurface("light");
-        }
-      } else if (processEl) {
-        const pRect = processEl.getBoundingClientRect();
-        setSurface(pRect.top <= midHeaderY && pRect.bottom >= midHeaderY ? "dark" : "light");
-      } else {
-        setSurface("light");
-      }
+      const overProcess = processEl
+        ? (() => {
+            const rect = processEl.getBoundingClientRect();
+            return rect.top <= midHeaderY && rect.bottom >= midHeaderY;
+          })()
+        : false;
 
+      const overContact = contactEl
+        ? (() => {
+            const rect = contactEl.getBoundingClientRect();
+            return rect.top <= midHeaderY && rect.bottom >= midHeaderY;
+          })()
+        : false;
+
+      setIsOverDark(overProcess || overContact);
       setIsScrolled(window.scrollY > 24);
 
       const scrollPos = window.scrollY + (headerEl?.offsetHeight ?? 72) + 120;
-      const ids = ["works", "about", "experience", "education", "contact"];
+      const ids = ["works", "about", "process", "ai-canvas", "experience", "education", "contact"];
       let current = "";
 
       for (const id of ids) {
@@ -147,13 +145,11 @@ const Header = () => {
       id="header"
       ref={headerRef}
       className={`fixed top-0 left-0 w-full z-40 transition-colors duration-300 ${
-        surface === "blue"
-          ? "bg-[#1B3BFF]/85 backdrop-blur-md border-b border-white/15"
-          : surface === "dark"
-            ? "bg-[#0c0c0c]/75 backdrop-blur-md border-b border-white/10"
-            : isScrolled
-              ? "bg-[#faf9f6]/85 backdrop-blur-md border-b border-black/8"
-              : "bg-transparent border-b border-transparent"
+        isOverDark
+          ? "bg-[#0c0c0c]/75 backdrop-blur-md border-b border-white/10"
+          : isScrolled
+            ? "bg-[#faf9f6]/85 backdrop-blur-md border-b border-black/8"
+            : "bg-transparent border-b border-transparent"
       }`}
       role="banner"
     >
@@ -165,11 +161,7 @@ const Header = () => {
             onClick={scrollToTop}
             className="header-reveal inline-flex items-center gap-2 cursor-pointer focus:outline-none"
           >
-            <span
-              className={`inline-flex items-center justify-center w-6 h-6 shrink-0 transition-colors duration-300 ${
-                surface === "blue" ? "text-[#A3E635]" : "text-[#ff4d1c]"
-              }`}
-            >
+            <span className="inline-flex items-center justify-center w-6 h-6 shrink-0 text-[#ff4d1c]">
               <svg
                 width="24"
                 height="24"
@@ -233,11 +225,9 @@ const Header = () => {
                       onClick={() => scrollToSection(item.id)}
                       className={`relative text-sm font-medium cursor-pointer transition-colors focus:outline-none ${
                         isActive
-                          ? surface === "blue"
-                            ? "text-[#A3E635] font-semibold"
-                            : surface === "dark"
-                              ? "text-[#ff4d1c] font-semibold"
-                              : "text-[#d9380b] font-semibold"
+                          ? isOverDark
+                            ? "text-[#ff4d1c] font-semibold"
+                            : "text-[#d9380b] font-semibold"
                           : isOverDark
                             ? "text-white/85 hover:text-white"
                             : "text-[#0c0c0c]/80 hover:text-[#0c0c0c]"
@@ -246,9 +236,7 @@ const Header = () => {
                       {item.label}
                       {isActive && (
                         <span
-                          className={`absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full ${
-                            surface === "blue" ? "bg-[#A3E635]" : "bg-[#ff4d1c]"
-                          }`}
+                          className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#ff4d1c]"
                           aria-hidden="true"
                         />
                       )}

@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 const JOURNEY_STEPS = [
   {
     tabLabel: "01 · Craft First",
-    portrait: "/images/home/about-me/about-portrait-smile.png",
+    portrait: "/images/home/about-me/about-portrait-smile.webp",
     alt: "Hasmat Patel smiling",
     text: (
       <>
@@ -25,7 +25,7 @@ const JOURNEY_STEPS = [
   },
   {
     tabLabel: "02 · WordPress",
-    portrait: "/images/home/about-me/about-portrait-curious.png",
+    portrait: "/images/home/about-me/about-portrait-curious.webp",
     alt: "Hasmat Patel curious expression",
     text: (
       <>
@@ -40,7 +40,7 @@ const JOURNEY_STEPS = [
   },
   {
     tabLabel: "03 · React & Next.js",
-    portrait: "/images/home/about-me/about-portrait-excited.png",
+    portrait: "/images/home/about-me/about-portrait-excited.webp",
     alt: "Hasmat Patel excited expression",
     text: (
       <>
@@ -57,7 +57,7 @@ const JOURNEY_STEPS = [
   },
   {
     tabLabel: "04 · Delivery",
-    portrait: "/images/home/about-me/about-portrait-wink.png",
+    portrait: "/images/home/about-me/about-portrait-wink.webp",
     alt: "Hasmat Patel winking",
     text: (
       <>
@@ -131,15 +131,22 @@ const AboutMe = () => {
     };
   }, []);
 
-  // Subtle transition when switching journey steps
+  // Subtle blur-to-clear transition when switching journey steps
   useEffect(() => {
     if (!stepContentRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     gsap.fromTo(
       stepContentRef.current,
-      { opacity: 0, y: 10 },
-      { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", clearProps: "transform" }
+      { opacity: 0, y: 8, filter: "blur(3px)" },
+      {
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+        duration: 0.44,
+        ease: "power2.out",
+        clearProps: "transform,filter",
+      }
     );
   }, [activeStep]);
 

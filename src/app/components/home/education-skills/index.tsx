@@ -122,6 +122,18 @@ const EducationSkills = () => {
   const currentTab = TABS.find((t) => t.key === activeTab) ?? TABS[0];
 
   useEffect(() => {
+    const handleTabEvent = (e: Event) => {
+      const next = (e as CustomEvent<EcosystemKey>).detail;
+      if (next === "react" || next === "wordpress" || next === "ui" || next === "workflow") {
+        setActiveTab(next);
+      }
+    };
+    window.addEventListener("portfolio:select-skills-tab", handleTabEvent);
+    return () =>
+      window.removeEventListener("portfolio:select-skills-tab", handleTabEvent);
+  }, []);
+
+  useEffect(() => {
     const secEl = sectionRef.current;
     if (!secEl) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

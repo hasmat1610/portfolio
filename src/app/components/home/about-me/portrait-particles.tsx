@@ -82,14 +82,17 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 
 export const PortraitParticles = ({ portraits, activeStep }: PortraitParticlesProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const morphWrapRef = useRef<HTMLDivElement>(null);
   const sampledRef = useRef<SampledPortrait[]>([]);
   const activeTargetsRef = useRef<Float32Array | null>(null);
+  const targetColorsRef = useRef<Float32Array | null>(null);
   const velocitiesRef = useRef<Float32Array | null>(null);
   const geometryRef = useRef<THREE.BufferGeometry | null>(null);
   const maxCountRef = useRef(0);
+  const isFirstStepRef = useRef(true);
   const [webglReady, setWebglReady] = useState(false);
 
-  // Morph particles to the active expression when activeStep changes
+  // Soft optical blur + gentle morph pulse + smooth color & particle glide between expressions
   useEffect(() => {
     const samples = sampledRef.current;
     const geometry = geometryRef.current;
@@ -115,22 +118,40 @@ export const PortraitParticles = ({ portraits, activeStep }: PortraitParticlesPr
     }
 
     activeTargetsRef.current = nextTargets;
+    targetColorsRef.current = nextColors;
 
-    const colorAttr = geometry.getAttribute("color") as THREE.BufferAttribute | undefined;
-    if (colorAttr) {
-      (colorAttr.array as Float32Array).set(nextColors);
-      colorAttr.needsUpdate = true;
-    }
-
+    // Gentle drift impulse instead of harsh scatter
     const vel = velocitiesRef.current;
-    if (vel) {
+    if (vel && !isFirstStepRef.current) {
       for (let i = 0; i < maxCount; i++) {
         const ix = i * 3;
-        vel[ix] += (Math.random() - 0.5) * 0.04;
-        vel[ix + 1] += (Math.random() - 0.5) * 0.04;
-        vel[ix + 2] += (Math.random() - 0.5) * 0.06;
+        vel[ix] += (Math.random() - 0.5) * 0.008;
+        vel[ix + 1] += (Math.random() - 0.5) * 0.008;
+        vel[ix + 2] += (Math.random() - 0.5) * 0.014;
       }
     }
+
+    // Subtle blur -> clear focus transition while the face re-forms
+    const wrap = morphWrapRef.current;
+    if (wrap && !isFirstStepRef.current) {
+      wrap.style.transition = "filter 160ms ease-out, opacity 160ms ease-out, transform 160ms ease-out";
+      wrap.style.filter = "blur(4.5px)";
+      wrap.style.opacity = "0.72";
+      wrap.style.transform = "scale(0.975)";
+
+      const settleTimer = window.setTimeout(() => {
+        if (!morphWrapRef.current) return;
+        morphWrapRef.current.style.transition =
+          "filter 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 460ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1)";
+        morphWrapRef.current.style.filter = "blur(0px)";
+        morphWrapRef.current.style.opacity = "1";
+        morphWrapRef.current.style.transform = "scale(1)";
+      }, 145);
+
+      return () => window.clearTimeout(settleTimer);
+    }
+
+    isFirstStepRef.current = false;
   }, [activeStep]);
 
   useEffect(() => {
@@ -172,6 +193,7 @@ export const PortraitParticles = ({ portraits, activeStep }: PortraitParticlesPr
           initialColors[d + 2] = first.colors[s + 2];
         }
         activeTargetsRef.current = initialTargets;
+        targetColorsRef.current = new Float32Array(initialColors);
 
         const width = container.clientWidth || 180;
         const height = container.clientHeight || 210;
@@ -194,9 +216,9 @@ export const PortraitParticles = ({ portraits, activeStep }: PortraitParticlesPr
         const velocities = new Float32Array(maxCount * 3);
         for (let i = 0; i < maxCount; i++) {
           const ix = i * 3;
-          positions[ix] = initialTargets[ix] + (Math.random() - 0.5) * 3.0;
-          positions[ix + 1] = initialTargets[ix + 1] + (Math.random() - 0.5) * 3.0;
-          positions[ix + 2] = initialTargets[ix + 2] + (Math.random() - 0.5) * 2.2;
+          positions[ix] = initialTargets[ix] + (Math.random() - 0.5) * 1.1;
+          positions[ix + 1] = initialTargets[ix + 1] + (Math.random() - 0.5) * 1.1;
+          positions[ix + 2] = initialTargets[ix + 2] + (Math.random() - 0.5) * 0.8;
         }
 
         velocitiesRef.current = velocities;
@@ -273,12 +295,16 @@ export const PortraitParticles = ({ portraits, activeStep }: PortraitParticlesPr
           if (disposed || !geometry || !renderer) return;
           const posAttr = geometry.getAttribute("position") as THREE.BufferAttribute;
           const pos = posAttr.array as Float32Array;
+          const colAttr = geometry.getAttribute("color") as THREE.BufferAttribute;
+          const col = colAttr.array as Float32Array;
           const tgt = activeTargetsRef.current;
+          const tgtCol = targetColorsRef.current;
 
           if (tgt) {
-            const spring = hasEntered ? 0.085 : 0.01;
-            const damping = 0.82;
+            const spring = hasEntered ? 0.072 : 0.015;
+            const damping = 0.84;
             const repelRadius = 0.55;
+            let colorDirty = false;
 
             for (let i = 0; i < maxCount; i++) {
               const ix = i * 3;
@@ -292,7 +318,7 @@ export const PortraitParticles = ({ portraits, activeStep }: PortraitParticlesPr
                 const distSq = dx * dx + dy * dy;
                 if (distSq < repelRadius * repelRadius && distSq > 0.0001) {
                   const dist = Math.sqrt(distSq);
-                  const force = (1 - dist / repelRadius) * 0.08;
+                  const force = (1 - dist / repelRadius) * 0.06;
                   vx += (dx / dist) * force;
                   vy += (dy / dist) * force;
                 }
@@ -305,9 +331,22 @@ export const PortraitParticles = ({ portraits, activeStep }: PortraitParticlesPr
               pos[ix] += vx;
               pos[ix + 1] += vy;
               pos[ix + 2] += vz;
+
+              if (tgtCol) {
+                const dc0 = tgtCol[ix] - col[ix];
+                const dc1 = tgtCol[ix + 1] - col[ix + 1];
+                const dc2 = tgtCol[ix + 2] - col[ix + 2];
+                if (Math.abs(dc0) + Math.abs(dc1) + Math.abs(dc2) > 0.004) {
+                  col[ix] += dc0 * 0.09;
+                  col[ix + 1] += dc1 * 0.09;
+                  col[ix + 2] += dc2 * 0.09;
+                  colorDirty = true;
+                }
+              }
             }
 
             posAttr.needsUpdate = true;
+            if (colorDirty) colAttr.needsUpdate = true;
           }
 
           renderer.render(scene, camera);
@@ -340,22 +379,24 @@ export const PortraitParticles = ({ portraits, activeStep }: PortraitParticlesPr
 
   return (
     <div
-      ref={containerRef}
+      ref={morphWrapRef}
       aria-label={activePortrait?.alt ?? "Portrait"}
       role="img"
-      className="relative w-full h-full"
+      className="relative w-full h-full will-change-[filter,opacity,transform]"
     >
-      {!webglReady && activePortrait && (
-        <ImageWithLoader
-          src={activePortrait.src}
-          alt={activePortrait.alt}
-          fallbackLabel="Hasmat Patel"
-          fill
-          sizes="(max-width: 640px) 155px, 180px"
-          priority
-          className="object-contain mix-blend-multiply brightness-[1.08] contrast-[1.18]"
-        />
-      )}
+      <div ref={containerRef} className="relative w-full h-full">
+        {!webglReady && activePortrait && (
+          <ImageWithLoader
+            src={activePortrait.src}
+            alt={activePortrait.alt}
+            fallbackLabel="Hasmat Patel"
+            fill
+            sizes="(max-width: 640px) 155px, 180px"
+            priority
+            className="object-contain mix-blend-multiply brightness-[1.08] contrast-[1.18]"
+          />
+        )}
+      </div>
     </div>
   );
 };

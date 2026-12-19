@@ -25,9 +25,11 @@ export const RouteTransition = ({ children }: { children: React.ReactNode }) => 
   const pathname = usePathname();
   const [phase, setPhase] = useState<Phase>("idle");
   const [covered, setCovered] = useState(false);
+  const [curtainTone, setCurtainTone] = useState<"v1" | "v2">("v1");
   const currentPathRef = useRef(pathname);
   const pendingHrefRef = useRef<string | null>(null);
   const timerRef = useRef<number | null>(null);
+  const safetyTimerRef = useRef<number | null>(null);
 
   currentPathRef.current = pathname;
 
@@ -38,26 +40,41 @@ export const RouteTransition = ({ children }: { children: React.ReactNode }) => 
         return;
       }
       pendingHrefRef.current = href;
+      setCurtainTone(
+        href.startsWith("/v2") || currentPathRef.current?.startsWith("/v2")
+          ? "v2"
+          : "v1"
+      );
       setCovered(false);
       setPhase("cover");
       requestAnimationFrame(() => {
         requestAnimationFrame(() => setCovered(true));
       });
       if (timerRef.current) window.clearTimeout(timerRef.current);
+      if (safetyTimerRef.current) window.clearTimeout(safetyTimerRef.current);
       timerRef.current = window.setTimeout(() => {
         const target = pendingHrefRef.current;
         if (target) router.push(target);
-      }, 560);
+      }, 480);
+      // Safety net so curtain can never stay stuck if navigation aborts
+      safetyTimerRef.current = window.setTimeout(() => {
+        pendingHrefRef.current = null;
+        setPhase("idle");
+        setCovered(false);
+      }, 2800);
     },
     [router]
   );
 
-  // Uncover once pathname updates
+  // Uncover once pathname updates & reset scroll to top cleanly
   useEffect(() => {
     if (phase !== "cover" || !pendingHrefRef.current) return;
     const [targetPath] = pendingHrefRef.current.split("#");
     if (pathname === targetPath) {
       pendingHrefRef.current = null;
+      if (safetyTimerRef.current) window.clearTimeout(safetyTimerRef.current);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      window.dispatchEvent(new CustomEvent("portfolio:route-changed"));
       setPhase("uncover");
       const id = window.setTimeout(() => {
         setPhase("idle");
@@ -71,6 +88,7 @@ export const RouteTransition = ({ children }: { children: React.ReactNode }) => 
   useEffect(() => {
     return () => {
       if (timerRef.current) window.clearTimeout(timerRef.current);
+      if (safetyTimerRef.current) window.clearTimeout(safetyTimerRef.current);
     };
   }, []);
 
@@ -123,7 +141,9 @@ export const RouteTransition = ({ children }: { children: React.ReactNode }) => 
             return (
               <div
                 key={i}
-                className="h-full flex-1 bg-white"
+                className={`h-full flex-1 ${
+                  curtainTone === "v2" ? "bg-[#f6f3ec]" : "bg-white"
+                }`}
                 style={{
                   transform: `translateY(${y})`,
                   transitionProperty: "transform",
