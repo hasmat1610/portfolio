@@ -211,9 +211,11 @@ const EducationSkills = () => {
               return (
                 <button
                   key={tab.key}
+                  id={`skills-tab-${tab.key}`}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
+                  aria-controls="skills-tabpanel"
                   onClick={() => setActiveTab(tab.key)}
                   className={`px-3 sm:px-4 py-1.5 rounded-none text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     isActive
@@ -230,7 +232,10 @@ const EducationSkills = () => {
 
         {/* Clean 1800px Responsive Skill Grid */}
         <div
+          id="skills-tabpanel"
           ref={gridRef}
+          role="tabpanel"
+          aria-labelledby={`skills-tab-${activeTab}`}
           className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 md:gap-4"
         >
           {currentTab.items.map((item) => (

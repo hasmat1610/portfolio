@@ -73,10 +73,16 @@ const JOURNEY_STEPS = [
   },
 ] as const;
 
+const PORTRAIT_ITEMS = JOURNEY_STEPS.map((s) => ({
+  src: s.portrait,
+  alt: s.alt,
+}));
+
 const AboutMe = () => {
   const [activeStep, setActiveStep] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const stepContentRef = useRef<HTMLDivElement>(null);
+  const pinTriggerRef = useRef<ScrollTrigger | null>(null);
 
   // Entrance reveal + sticky scroll-driven tab & face reaction switching
   useEffect(() => {
@@ -103,7 +109,7 @@ const AboutMe = () => {
         }
       );
 
-      ScrollTrigger.create({
+      pinTriggerRef.current = ScrollTrigger.create({
         trigger: el,
         start: "top top",
         end: "+=140%",
@@ -119,7 +125,10 @@ const AboutMe = () => {
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => {
+      pinTriggerRef.current = null;
+      ctx.revert();
+    };
   }, []);
 
   // Subtle transition when switching journey steps
@@ -133,6 +142,17 @@ const AboutMe = () => {
       { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", clearProps: "transform" }
     );
   }, [activeStep]);
+
+  const handleTabClick = (idx: number) => {
+    setActiveStep(idx);
+    const trigger = pinTriggerRef.current;
+    if (trigger) {
+      const targetProgress = (idx + 0.5) / JOURNEY_STEPS.length;
+      const targetY =
+        trigger.start + (trigger.end - trigger.start) * targetProgress;
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    }
+  };
 
   const current = JOURNEY_STEPS[activeStep];
 
@@ -176,7 +196,7 @@ const AboutMe = () => {
           }}
         >
           <PortraitParticles
-            portraits={JOURNEY_STEPS.map((s) => ({ src: s.portrait, alt: s.alt }))}
+            portraits={PORTRAIT_ITEMS}
             activeStep={activeStep}
           />
         </div>
@@ -192,10 +212,12 @@ const AboutMe = () => {
             return (
               <button
                 key={step.tabLabel}
+                id={`about-tab-${idx}`}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setActiveStep(idx)}
+                aria-controls="about-tabpanel"
+                onClick={() => handleTabClick(idx)}
                 className={`px-3 py-1.5 rounded-none text-xs font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4d1c] ${
                   isActive
                     ? "bg-[#0c0c0c] text-white"
@@ -210,8 +232,10 @@ const AboutMe = () => {
 
         {/* Dynamic Journey Copy */}
         <div
+          id="about-tabpanel"
           ref={stepContentRef}
           role="tabpanel"
+          aria-labelledby={`about-tab-${activeStep}`}
           className="mt-4 min-h-[84px] flex flex-col items-center justify-start"
         >
           <p className="max-w-xl text-base sm:text-lg font-medium text-[#525252] leading-relaxed">

@@ -202,7 +202,7 @@ const LatestWork = () => {
 
           {/* Right Vertical Media Stack with Active/Inactive Focus */}
           <div ref={stackRef} className="lg:col-span-7 flex flex-col gap-6">
-            {workData.map(({ image, title, website, slug }, idx) => {
+            {workData.map(({ image, title, slug }, idx) => {
               const isActive = idx === activeIndex;
 
               return (
@@ -248,7 +248,7 @@ const LatestWork = () => {
 
         {/* Mobile: Clean Single-Column Stack with Inline Metadata */}
         <div className="works-mobile-list lg:hidden pt-10 flex flex-col gap-12">
-          {workData.map(({ image, title, description, website, slug, technologies, category }, idx) => (
+          {workData.map(({ image, title, description, slug, technologies, category }, idx) => (
             <article key={slug} className="work-mobile-card flex flex-col">
               <Link
                 href={`/works/${slug}`}

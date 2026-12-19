@@ -19,9 +19,34 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const data = getCaseStudyBySlug(slug);
   if (!data) return {};
 
+  const title = `${data.work.title} — Case Study | Hasmat Patel`;
+  const description = data.study.subtitle;
+  const ogImage = data.study.visuals.hero.image ?? data.work.image;
+
   return {
-    title: `${data.work.title} — Case Study | Hasmat Patel`,
-    description: data.study.subtitle,
+    title,
+    description,
+    alternates: {
+      canonical: `/works/${slug}`,
+    },
+    openGraph: {
+      type: "article",
+      url: `https://hasmat.vercel.app/works/${slug}`,
+      title,
+      description,
+      images: [
+        {
+          url: ogImage,
+          alt: `${data.work.title} case study preview`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
+    },
   };
 }
 

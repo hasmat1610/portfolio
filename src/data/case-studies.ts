@@ -269,7 +269,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
           id: "mukandsumi-cms",
           label: "03 · Custom WordPress Templates",
           aspect: "4/3",
-          image: "/images/work/theomkargroup.webp",
+          image: "/images/work/showcase/mukandsumi.webp",
           prompt:
             "Clean editorial split-screen mockup showing industrial corporate about page and steel manufacturing facility showcase on tablet and desktop",
         },
@@ -397,7 +397,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
           id: "omkar-mobile",
           label: "03 · Mobile Catalog & Inquiry",
           aspect: "4/3",
-          image: "/images/work/mukandsumi.webp",
+          image: "/images/work/showcase/theomkargroup.webp",
           prompt:
             "Minimalist smartphone on warm sandstone displaying industrial construction product detail page and quick quote inquiry interface",
         },

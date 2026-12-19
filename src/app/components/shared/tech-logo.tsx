@@ -319,54 +319,12 @@ const TechVectorLogo = ({
           <path d="M12 9L16.5 17H7.5L12 9Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
         </svg>
       );
-    case "Spectra":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="5" fill="#5733FF" />
-          <path d="M15.5 8.5C15.5 7.4 14.2 6.5 12 6.5C9.8 6.5 8.5 7.5 8.5 8.8C8.5 10.3 10.2 10.9 12.2 11.4C14.2 11.9 15.8 12.6 15.8 14.3C15.8 15.9 14.3 17 12 17C9.7 17 8.2 16 8.2 14.5" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      );
-    case "Kadence Blocks":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#0073E6" />
-          <path d="M8 6.5V17.5M16 6.5L10.5 12L16 17.5" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "WPBakery":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#0073AA" />
-          <path d="M5.5 8L8 16L12 10L16 16L18.5 8" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "ACF Pro":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#00E4BC" />
-          <path d="M8.5 8.5L5.5 12L8.5 15.5M15.5 8.5L18.5 12L15.5 15.5M13.5 7.5L10.5 16.5" stroke="#0C0C0C" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
     case "Secure Custom Fields":
     case "SCF":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
           <path d="M12 2.5L19.5 5.5V11.5C19.5 16.2 16.3 19.9 12 21.5C7.7 19.9 4.5 16.2 4.5 11.5V5.5L12 2.5Z" fill="#3858E9" />
           <path d="M9.5 12L11.2 13.7L14.8 10.1" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "Gravity Forms":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#F15A29" />
-          <path d="M16 9.5C15.1 8.3 13.7 7.5 12 7.5C9.2 7.5 7.2 9.5 7.2 12C7.2 14.5 9.2 16.5 12 16.5C14.4 16.5 16.2 15 16.5 12.5H12V10.5" stroke="#FFFFFF" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "Contact Form 7":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#0085BA" />
-          <path d="M5.5 8.5L12 13L18.5 8.5M5.5 8.5V15.5H18.5V8.5" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
     case "WP Mail SMTP":
@@ -376,44 +334,12 @@ const TechVectorLogo = ({
           <path d="M5.5 8.5L12 13L18.5 8.5M5.5 8.5V15.5H18.5V8.5" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
-    case "Rank Math":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#6C5CE7" />
-          <path d="M6.5 15.5L10 11.5L13 13.5L17.5 8.5M17.5 8.5H14.5M17.5 8.5V11.5" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "WP Rocket":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#F56640" />
-          <path d="M15.5 6.5C13.2 6.8 11 8.2 9.5 10.5L7.5 10.8L6.5 12.8L9 13.5L10.5 15L11.2 17.5L13.2 16.5L13.5 14.5C15.8 13 17.2 10.8 17.5 8.5L15.5 6.5Z" fill="#FFFFFF" />
-          <circle cx="13.5" cy="10.5" r="1.1" fill="#F56640" />
-        </svg>
-      );
-    case "LiteSpeed Cache":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="4" fill="#0066B3" />
-          <path d="M13.5 5L7 13H12L10.5 19L17 11H12L13.5 5Z" fill="#FFC107" />
-        </svg>
-      );
     case "WebP Optimization":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
           <rect x="2" y="2" width="20" height="20" rx="4" fill="#2563EB" />
           <path d="M6 16L10 11.5L13 14.5L15.5 12L18 16" stroke="#FFFFFF" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
           <circle cx="8.5" cy="8.5" r="1.3" fill="#FFFFFF" />
-        </svg>
-      );
-    case "WPGraphQL":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <polygon points="12,2.5 20.2,7.2 20.2,16.8 12,21.5 3.8,16.8 3.8,7.2" fill="#3F1F4E" />
-          <polygon points="12,5.5 17.6,15.5 6.4,15.5" stroke="#E10098" strokeWidth="1.6" strokeLinejoin="round" />
-          <circle cx="12" cy="5.5" r="1.4" fill="#E10098" />
-          <circle cx="17.6" cy="15.5" r="1.4" fill="#E10098" />
-          <circle cx="6.4" cy="15.5" r="1.4" fill="#E10098" />
         </svg>
       );
     case "AOS":

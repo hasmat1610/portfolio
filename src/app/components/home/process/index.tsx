@@ -117,6 +117,7 @@ const ThreeParticleIcon = ({ activeIndex }: { activeIndex: number }) => {
   const currentTargetsRef = useRef<Float32Array | null>(null);
   const velocitiesRef = useRef<Float32Array>(new Float32Array(PARTICLE_COUNT * 3));
   const prevIndexRef = useRef(0);
+  const reducedRenderRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -184,6 +185,17 @@ const ThreeParticleIcon = ({ activeIndex }: { activeIndex: number }) => {
       pointer.ny = 0;
     };
 
+    const renderOnce = () => {
+      const posAttr = geometry.getAttribute("position") as THREE.BufferAttribute;
+      const pos = posAttr.array as Float32Array;
+      const tgt = currentTargetsRef.current;
+      if (tgt) {
+        pos.set(tgt);
+        posAttr.needsUpdate = true;
+      }
+      renderer.render(scene, camera);
+    };
+
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || 380;
@@ -191,11 +203,29 @@ const ThreeParticleIcon = ({ activeIndex }: { activeIndex: number }) => {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      if (reducedMotion) renderOnce();
     };
+
+    window.addEventListener("resize", handleResize);
+
+    if (reducedMotion) {
+      reducedRenderRef.current = renderOnce;
+      renderOnce();
+
+      return () => {
+        reducedRenderRef.current = null;
+        window.removeEventListener("resize", handleResize);
+        geometry.dispose();
+        material.dispose();
+        renderer.dispose();
+        if (renderer.domElement.parentNode === container) {
+          container.removeChild(renderer.domElement);
+        }
+      };
+    }
 
     renderer.domElement.addEventListener("pointermove", handlePointerMove);
     renderer.domElement.addEventListener("pointerleave", handlePointerLeave);
-    window.addEventListener("resize", handleResize);
 
     const animate = () => {
       const posAttr = geometry.getAttribute("position") as THREE.BufferAttribute;
@@ -204,49 +234,43 @@ const ThreeParticleIcon = ({ activeIndex }: { activeIndex: number }) => {
       const vel = velocitiesRef.current;
 
       if (tgt) {
-        if (reducedMotion) {
-          pos.set(tgt);
-        } else {
-          const spring = 0.075;
-          const damping = 0.8;
-          const repelRadius = 0.72;
+        const spring = 0.075;
+        const damping = 0.8;
+        const repelRadius = 0.72;
 
-          for (let i = 0; i < PARTICLE_COUNT; i++) {
-            const ix = i * 3;
-            const iy = ix + 1;
-            const iz = ix + 2;
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const ix = i * 3;
+          const iy = ix + 1;
+          const iz = ix + 2;
 
-            let fx = (tgt[ix] - pos[ix]) * spring;
-            let fy = (tgt[iy] - pos[iy]) * spring;
-            const fz = (tgt[iz] - pos[iz]) * spring;
+          let fx = (tgt[ix] - pos[ix]) * spring;
+          let fy = (tgt[iy] - pos[iy]) * spring;
+          const fz = (tgt[iz] - pos[iz]) * spring;
 
-            if (pointer.active) {
-              const dx = pos[ix] - pointer.x;
-              const dy = pos[iy] - pointer.y;
-              const dist = Math.hypot(dx, dy);
-              if (dist < repelRadius && dist > 0.001) {
-                const push = ((repelRadius - dist) / repelRadius) * 0.07;
-                fx += (dx / dist) * push;
-                fy += (dy / dist) * push;
-              }
+          if (pointer.active) {
+            const dx = pos[ix] - pointer.x;
+            const dy = pos[iy] - pointer.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < repelRadius && dist > 0.001) {
+              const push = ((repelRadius - dist) / repelRadius) * 0.07;
+              fx += (dx / dist) * push;
+              fy += (dy / dist) * push;
             }
-
-            vel[ix] = (vel[ix] + fx) * damping;
-            vel[iy] = (vel[iy] + fy) * damping;
-            vel[iz] = (vel[iz] + fz) * damping;
-
-            pos[ix] += vel[ix];
-            pos[iy] += vel[iy];
-            pos[iz] += vel[iz];
           }
+
+          vel[ix] = (vel[ix] + fx) * damping;
+          vel[iy] = (vel[iy] + fy) * damping;
+          vel[iz] = (vel[iz] + fz) * damping;
+
+          pos[ix] += vel[ix];
+          pos[iy] += vel[iy];
+          pos[iz] += vel[iz];
         }
         posAttr.needsUpdate = true;
       }
 
-      if (!reducedMotion) {
-        points.rotation.y += (pointer.nx * 0.16 - points.rotation.y) * 0.05;
-        points.rotation.x += (-pointer.ny * 0.14 - points.rotation.x) * 0.05;
-      }
+      points.rotation.y += (pointer.nx * 0.16 - points.rotation.y) * 0.05;
+      points.rotation.x += (-pointer.ny * 0.14 - points.rotation.x) * 0.05;
 
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(animate);
@@ -272,6 +296,11 @@ const ThreeParticleIcon = ({ activeIndex }: { activeIndex: number }) => {
     const nextTargets = targetsRef.current[activeIndex];
     if (!nextTargets) return;
     currentTargetsRef.current = nextTargets;
+
+    if (reducedRenderRef.current) {
+      reducedRenderRef.current();
+      return;
+    }
 
     if (prevIndexRef.current !== activeIndex) {
       prevIndexRef.current = activeIndex;
